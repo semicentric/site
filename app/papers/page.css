@@ -108,18 +108,6 @@
     scale: 1.035;
   }
 
-  .papers-heading {
-    text-decoration-line: underline;
-    text-decoration-thickness: 0.06em;
-    text-underline-offset: 0.16em;
-    text-decoration-color: transparent;
-    transition: text-decoration-color 300ms var(--papers-ease);
-  }
-
-  .papers-title-link:is(:hover, :focus-visible) .papers-heading {
-    text-decoration-color: currentColor;
-  }
-
   .papers-actions span {
     display: inline-block;
     opacity: 0;
