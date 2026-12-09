@@ -32,7 +32,7 @@ const papers: Paper[] = [
     title:
       "A purely four-body Efimov effect for three fermions in a plane and a particle in three dimensions",
     summary:
-      "The heavy fermions are confined to a plane. The paper finds the Efimov window numerically and proves the effect at one mass ratio in the hard-core model.",
+      "A numerical map of the mixed-dimensional Efimov window, with a proof of the four-body effect at one mass ratio in the hard-core model.",
     figure: "mixed-dimensional",
   },
 ];
