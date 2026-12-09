@@ -1,134 +1,21 @@
 "use client";
 
-import { useInView } from "framer-motion";
 import { useEffect, useRef } from "react";
-import { useHydrationSafeReducedMotion } from "../../components/useHydrationSafeReducedMotion";
+import {
+  type Diagram,
+  guideDashOffset,
+  particleTransform,
+  REST,
+  scene,
+  VIEW,
+} from "./figures";
 
-export type Diagram = "four-body" | "mixed-dimensional";
-
-type Vector = readonly [number, number, number];
-type Point = { x: number; y: number; scale: number };
-type Scene = {
-  surface: string;
-  grid: string;
-  guide: string;
-  bonds: string;
-  particles: Point[];
-  projection?: Point;
-};
-
-const TAU = Math.PI * 2;
-const PERIOD_MS = 22_000;
-const FRAME_MS = 1000 / 60;
-const BASE: Vector[] = [
-  [-37, -22, -25],
-  [37, -22, -25],
-  [0, -22, 41],
-];
-const TETRAHEDRON: Vector[] = [...BASE, [0, 37, -4]];
-const BONDS = [
-  [0, 1],
-  [1, 2],
-  [2, 0],
-  [0, 3],
-  [1, 3],
-  [2, 3],
-];
-const ORBIT: Vector[] = Array.from({ length: 40 }, (_, i) => {
-  const angle = (i * TAU) / 40;
-  return [58 * Math.cos(angle), -22, 58 * Math.sin(angle)];
-});
-
-const PLANE_Y = -21;
-const PLANE_EDGE = 53;
-const PLANE: Vector[] = [
-  [-PLANE_EDGE, PLANE_Y, -PLANE_EDGE],
-  [PLANE_EDGE, PLANE_Y, -PLANE_EDGE],
-  [PLANE_EDGE, PLANE_Y, PLANE_EDGE],
-  [-PLANE_EDGE, PLANE_Y, PLANE_EDGE],
-];
-const GRID: Vector[][] = [-27, 0, 27].flatMap((step) => [
-  [
-    [step, PLANE_Y, -PLANE_EDGE],
-    [step, PLANE_Y, PLANE_EDGE],
-  ],
-  [
-    [-PLANE_EDGE, PLANE_Y, step],
-    [PLANE_EDGE, PLANE_Y, step],
-  ],
-]);
-const CONFINED: Vector[] = [
-  [-27, PLANE_Y, 3],
-  [23, PLANE_Y, -13],
-  [11, PLANE_Y, 26],
-];
-
-function camera(yaw: number, pitch: number) {
-  const cosYaw = Math.cos(yaw);
-  const sinYaw = Math.sin(yaw);
-  const cosPitch = Math.cos(pitch);
-  const sinPitch = Math.sin(pitch);
-
-  return ([x, y, z]: Vector): Point => {
-    const horizontal = x * cosYaw - z * sinYaw;
-    const depth = x * sinYaw + z * cosYaw;
-    const vertical = y * cosPitch - depth * sinPitch;
-    const scale = 340 / (340 - (y * sinPitch + depth * cosPitch));
-
-    return { x: 120 + horizontal * scale, y: 80 - vertical * scale, scale };
-  };
-}
-
-function coordinates({ x, y }: Point) {
-  return `${x.toFixed(2)} ${y.toFixed(2)}`;
-}
-
-function path(points: Point[], closed = false) {
-  return `M${points.map(coordinates).join("L")}${closed ? "Z" : ""}`;
-}
-
-const ORBIT_PATH = path(ORBIT.map(camera(0, 0.57)), true);
-
-function scene(diagram: Diagram, angle: number): Scene {
-  if (diagram === "four-body") {
-    const project = camera(angle + 0.35, 0.57);
-    const particles = TETRAHEDRON.map(project);
-
-    return {
-      surface: "",
-      grid: "",
-      guide: ORBIT_PATH,
-      bonds: BONDS.map(([a, b]) => path([particles[a], particles[b]])).join(
-        " ",
-      ),
-      particles,
-    };
-  }
-
-  const project = camera(0.61 + Math.sin(angle) * 0.19, 0.48);
-  const x = Math.sin(angle) * 21;
-  const z = Math.cos(angle) * 17 - 6;
-  const raised = project([x, 39 + 4 * Math.sin(angle * 2), z]);
-  const projection = project([x, PLANE_Y, z]);
-
-  return {
-    surface: path(PLANE.map(project), true),
-    grid: GRID.map((line) => path(line.map(project))).join(" "),
-    guide: path([projection, raised]),
-    bonds: "",
-    particles: [...CONFINED.map(project), raised],
-    projection,
-  };
-}
-
-function particleTransform(point: Point) {
-  return `translate(${coordinates(point)}) scale(${point.scale.toFixed(3)})`;
-}
-
-const INITIAL_SCENES = {
-  "four-body": scene("four-body", 0),
-  "mixed-dimensional": scene("mixed-dimensional", 0),
-};
+// Seconds per revolution at full energy.
+const PERIOD_S = { "four-body": 9, "mixed-dimensional": 7 } as const;
+// Time constants for waking and settling. Settling is slower so the figure
+// glides to a stop instead of braking when the pointer leaves.
+const WAKE_S = 0.32;
+const SETTLE_S = 0.6;
 
 export default function PaperFigure({ diagram }: { diagram: Diagram }) {
   const figure = useRef<HTMLDivElement>(null);
@@ -138,69 +25,98 @@ export default function PaperFigure({ diagram }: { diagram: Diagram }) {
   const bonds = useRef<SVGPathElement>(null);
   const particles = useRef<SVGGElement>(null);
   const projection = useRef<SVGCircleElement>(null);
-  const elapsed = useRef(0);
-  const inView = useInView(figure);
-  const reduced = useHydrationSafeReducedMotion();
-  const initial = INITIAL_SCENES[diagram];
 
   useEffect(() => {
-    if (!inView || reduced) return;
-
+    const card = figure.current?.closest("article");
+    if (!card) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const dots = Array.from(particles.current?.children ?? []);
-    let previous: number | undefined;
+    const speed = (Math.PI * 2) / PERIOD_S[diagram];
+    const pose = { ...REST };
+    let hovered = false;
+    let focused = false;
     let frame = 0;
-    let drawnFrame = -1;
-    let active = true;
+    let previous: number | undefined;
 
-    function draw(now: number) {
-      if (previous !== undefined)
-        elapsed.current += Math.min(now - previous, 48);
-      previous = now;
-      frame = requestAnimationFrame(draw);
-
-      const nextFrame = Math.floor((elapsed.current + 0.5) / FRAME_MS);
-      if (nextFrame === drawnFrame) return;
-      drawnFrame = nextFrame;
-      const pose = scene(
-        diagram,
-        ((elapsed.current % PERIOD_MS) / PERIOD_MS) * TAU,
-      );
-
-      if (pose.projection) {
-        surface.current?.setAttribute("d", pose.surface);
-        grid.current?.setAttribute("d", pose.grid);
-        guide.current?.setAttribute("d", pose.guide);
+    const draw = () => {
+      const next = scene(diagram, pose);
+      if (next.projection) {
+        surface.current?.setAttribute("d", next.surface);
+        grid.current?.setAttribute("d", next.grid);
         projection.current?.setAttribute(
           "transform",
-          particleTransform(pose.projection),
+          particleTransform(next.projection),
         );
       } else {
-        bonds.current?.setAttribute("d", pose.bonds);
+        bonds.current?.setAttribute("d", next.bonds);
       }
-
-      dots.forEach((dot, index) => {
-        dot.setAttribute("transform", particleTransform(pose.particles[index]));
-      });
-    }
-
-    const entrance = figure.current
-      ?.getAnimations()
-      .find(
-        (animation) =>
-          animation instanceof CSSAnimation &&
-          animation.animationName === "papers-plate-enter",
+      guide.current?.setAttribute("d", next.guide);
+      guide.current?.setAttribute("stroke-dashoffset", guideDashOffset(pose));
+      dots.forEach((dot, index) =>
+        dot.setAttribute("transform", particleTransform(next.particles[index])),
       );
-    const start = () => {
-      if (active) frame = requestAnimationFrame(draw);
     };
-    if (entrance) void entrance.finished.then(start, start);
-    else start();
 
-    return () => {
-      active = false;
-      cancelAnimationFrame(frame);
+    const tick = (now: number) => {
+      // Clamp long gaps (background tab, dropped frames) so nothing jumps.
+      const dt =
+        previous === undefined ? 0 : Math.min(now - previous, 50) / 1000;
+      previous = now;
+      const target = hovered || focused ? 1 : 0;
+      const tau = target > pose.energy ? WAKE_S : SETTLE_S;
+      pose.energy += (target - pose.energy) * (1 - Math.exp(-dt / tau));
+      pose.phase += speed * pose.energy * dt;
+
+      if (target === 0 && pose.energy < 0.002) {
+        pose.energy = 0;
+        draw();
+        frame = 0;
+        previous = undefined;
+        return;
+      }
+      draw();
+      frame = requestAnimationFrame(tick);
     };
-  }, [diagram, inView, reduced]);
+
+    const wake = () => {
+      if (motion.matches || frame) return;
+      frame = requestAnimationFrame(tick);
+    };
+    const enter = (event: PointerEvent) => {
+      // Touch fires pointerenter on tap; the figures are a hover detail only.
+      if (event.pointerType === "touch") return;
+      hovered = true;
+      wake();
+    };
+    const leave = () => {
+      hovered = false;
+      wake();
+    };
+    const focusIn = (event: FocusEvent) => {
+      // Keyboard focus only; a mouse click already counts as hover.
+      focused = (event.target as Element).matches(":focus-visible");
+      wake();
+    };
+    const focusOut = (event: FocusEvent) => {
+      if (card.contains(event.relatedTarget as Node | null)) return;
+      focused = false;
+      wake();
+    };
+
+    card.addEventListener("pointerenter", enter);
+    card.addEventListener("pointerleave", leave);
+    card.addEventListener("focusin", focusIn);
+    card.addEventListener("focusout", focusOut);
+    return () => {
+      cancelAnimationFrame(frame);
+      card.removeEventListener("pointerenter", enter);
+      card.removeEventListener("pointerleave", leave);
+      card.removeEventListener("focusin", focusIn);
+      card.removeEventListener("focusout", focusOut);
+    };
+  }, [diagram]);
+
+  const initial = scene(diagram);
 
   return (
     <div
@@ -209,7 +125,11 @@ export default function PaperFigure({ diagram }: { diagram: Diagram }) {
       data-ink={diagram === "four-body" || undefined}
       aria-hidden="true"
     >
-      <svg className="papers-figure-art" viewBox="0 0 240 160" fill="none">
+      <svg
+        className="papers-figure-art"
+        viewBox={`0 0 ${VIEW.width} ${VIEW.height}`}
+        fill="none"
+      >
         <path
           ref={surface}
           d={initial.surface}

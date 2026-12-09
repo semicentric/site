@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "./papers/page.css";
 
 @theme inline {
   --color-background: #f7f7f5;
@@ -57,5 +56,27 @@ input:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Header breadcrumb ("semicentric / papers"). Trim the label to cap height so
+   it sits on the wordmark's optical centre. */
+.site-location :is(.site-location-sharp, .site-location-blur) > span {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+/* The header's entrance is driven by JS; without it (or with reduced motion)
+   show it at rest rather than stuck at its first frame. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .site-brand :is(span, path),
+  .site-location-sharp {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .site-location-blur {
+    display: none;
   }
 }

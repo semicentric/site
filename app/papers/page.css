@@ -2,30 +2,19 @@
   padding-block: clamp(6.5rem, 9.8vw, 7.625rem)
     max(2.5rem, env(safe-area-inset-bottom));
   color: var(--color-ink);
-}
-
-.site-location :is(.site-location-sharp, .site-location-blur) > span {
-  text-box-trim: trim-both;
-  text-box-edge: cap alphabetic;
-}
-
-@media (prefers-reduced-motion: reduce), (scripting: none) {
-  .site-brand :is(span, path),
-  .site-location-sharp {
-    opacity: 1 !important;
-    filter: none !important;
-    transform: none !important;
-  }
-
-  .site-location-blur {
-    display: none;
-  }
+  --papers-ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .papers-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 2.5rem clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 64rem) {
+  .papers-list:has(> li:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .papers-list > li {
@@ -47,11 +36,8 @@
   --figure-paper: #eae9e4;
   --figure-ink: #191919;
   position: relative;
-  display: grid;
-  isolation: isolate;
   overflow: hidden;
   aspect-ratio: 2 / 1;
-  place-items: center;
   background: var(--figure-paper);
 }
 
@@ -72,20 +58,10 @@
 
 .papers-heading {
   max-width: 32ch;
+  margin-top: 1.125rem;
   font-size: clamp(1.375rem, 2.3vw, 1.75rem);
   line-height: 1.14;
   letter-spacing: -0.035em;
-}
-
-.papers-figure + .papers-heading {
-  margin-top: 1.125rem;
-}
-
-.papers-date {
-  margin-inline-start: auto;
-  color: var(--color-body);
-  font-size: 0.875rem;
-  font-weight: 500;
 }
 
 .papers-summary {
@@ -114,68 +90,50 @@
   font-weight: 600;
 }
 
-.papers-actions span {
-  transition:
-    opacity var(--papers-arrow-duration) var(--papers-ease),
-    filter var(--papers-arrow-duration) var(--papers-ease);
+.papers-date {
+  margin-inline-start: auto;
+  color: var(--color-body);
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
-@media (hover: hover) {
+/* Hover only. Touch and reduced-motion get the still page. The figure's
+   motion itself runs in PaperFigure; this is the plate and link detail. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .papers-figure-art {
+    transition: scale 700ms var(--papers-ease);
+  }
+
+  .papers-paper:is(:hover, :has(:focus-visible)) .papers-figure-art {
+    scale: 1.035;
+  }
+
+  .papers-heading {
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.16em;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 300ms var(--papers-ease);
+  }
+
+  .papers-title-link:is(:hover, :focus-visible) .papers-heading {
+    text-decoration-color: currentColor;
+  }
+
   .papers-actions span {
+    display: inline-block;
     opacity: 0;
+    filter: blur(4px);
+    translate: -0.2em 0.2em;
+    transition:
+      opacity 250ms var(--papers-ease),
+      filter 250ms var(--papers-ease),
+      translate 350ms var(--papers-ease);
   }
 
   .papers-actions a:is(:hover, :focus-visible) span {
     opacity: 1;
-  }
-}
-
-@media (min-width: 64rem) {
-  .papers-list:has(> li:nth-child(3)) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .papers-list > li:nth-child(-n + 3) .papers-figure {
-    animation: papers-plate-enter var(--papers-plate-duration)
-      var(--papers-ease) var(--papers-delay) backwards;
-  }
-
-  .papers-list
-    > li:nth-child(-n + 3)
-    :is(.papers-heading, .papers-summary, .papers-actions) {
-    animation: papers-copy-enter var(--papers-copy-duration) var(--papers-ease)
-      calc(var(--papers-delay) + var(--papers-copy-offset)) backwards;
-  }
-
-  .papers-list
-    > li:nth-child(-n + 3):has(a:focus-visible)
-    :is(.papers-figure, .papers-heading, .papers-summary, .papers-actions) {
-    opacity: 1 !important;
-    filter: none !important;
-  }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .papers-actions span {
-    filter: var(--papers-blur);
-  }
-
-  .papers-actions a:is(:hover, :focus-visible) span {
     filter: none;
-  }
-}
-
-@keyframes papers-plate-enter {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes papers-copy-enter {
-  from {
-    opacity: 0;
-    filter: var(--papers-blur);
+    translate: 0 0;
   }
 }
