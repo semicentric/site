@@ -26,7 +26,7 @@ const FAN = [0, -9, 9, -18, 18];
 const BOTTOM = 190;
 const PIVOT = { x: CANVAS.width / 2, y: BOTTOM + 300 };
 
-type Glyph = { x: number; y: number; char: string; ink: boolean };
+type Glyph = { x: number; y: number; char: string };
 
 // Deterministic line lengths so the "text" looks set, not random each build.
 function lineLength(sheet: number, row: number) {
@@ -72,14 +72,15 @@ function manuscripts(): Glyph[] {
         const across = (u - 2 * CELL) / (SHEET.width - 4 * CELL);
         if (across < 0 || across > 1) continue;
         if (sheet === 0 && (line === 3 || (line === 4 && across < 0.62))) {
-          grid.set(key, { x: column, y: row, char: "#", ink: true });
+          grid.set(key, { x: column, y: row, char: "#" });
         } else if (
+          sheet === 0 &&
           line >= 7 &&
-          line <= 18 &&
+          line <= 17 &&
           line % 2 === 1 &&
           across < lineLength(sheet, line)
         ) {
-          grid.set(key, { x: column, y: row, char: ":", ink: false });
+          grid.set(key, { x: column, y: row, char: "#" });
         }
       }
     }
@@ -105,7 +106,6 @@ function manuscripts(): Glyph[] {
           x: column,
           y: row,
           char: "#",
-          ink: true,
         });
       }
     });
@@ -170,7 +170,7 @@ export default async function Image() {
             fontFamily: "IBM Plex Mono",
           }}
         >
-          {manuscripts().map(({ x, y, char, ink }) => (
+          {manuscripts().map(({ x, y, char }) => (
             <span
               key={`${x}-${y}`}
               style={{
@@ -179,7 +179,6 @@ export default async function Image() {
                 top: y * CELL,
                 fontSize: 9,
                 lineHeight: 1,
-                color: ink ? INK : MUTED,
               }}
             >
               {char}
