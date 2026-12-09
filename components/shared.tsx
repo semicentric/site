@@ -1,8 +1,10 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Logo, { LOGO_RATIO } from "./Logo";
+import { useHydrationSafeReducedMotion } from "./useHydrationSafeReducedMotion";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 export const EMAIL = "ops@semicentric.co";
@@ -47,17 +49,21 @@ export function In({
 }
 
 export function Wordmark({
+  as: Tag = "h1",
   className,
   markClassName,
   stacked = false,
   spread = false,
+  onAnimationComplete,
 }: {
+  as?: "h1" | "span";
   className?: string;
   markClassName?: string;
   stacked?: boolean;
   spread?: boolean;
+  onAnimationComplete?: () => void;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useHydrationSafeReducedMotion();
   const letters = (from: number, to: number) =>
     WORD.slice(from, to).map((ch, i) => (
       <motion.span
@@ -82,13 +88,18 @@ export function Wordmark({
       className={`relative z-10 inline-flex shrink-0 overflow-visible ${markClassName ?? "ml-[0.16em]"}`}
       style={{ height: "0.78em", aspectRatio: LOGO_RATIO }}
     >
-      <Logo className="h-full w-auto text-ink" animated delay={reduced ? 0 : LOGO_AT_S} />
+      <Logo
+        className="h-full w-auto text-ink"
+        animated
+        delay={reduced ? 0 : LOGO_AT_S}
+        onAnimationComplete={onAnimationComplete}
+      />
     </span>
   );
 
   if (stacked) {
     return (
-      <h1 className={`font-display leading-[0.92] tracking-tight text-ink ${className ?? ""}`}>
+      <Tag className={`font-display leading-[0.92] tracking-tight text-ink ${className ?? ""}`}>
         <span className="sr-only">semicentric</span>
         <span aria-hidden className="block">
           {letters(0, 4)}
@@ -97,24 +108,24 @@ export function Wordmark({
           {letters(4, WORD.length)}
           {mark}
         </span>
-      </h1>
+      </Tag>
     );
   }
 
   if (spread) {
     return (
-      <h1
+      <Tag
         className={`font-display flex w-full items-center justify-between leading-none text-ink ${className ?? ""}`}
       >
         <span className="sr-only">semicentric</span>
         {letters(0, WORD.length)}
         {mark}
-      </h1>
+      </Tag>
     );
   }
 
   return (
-    <h1
+    <Tag
       className={`font-display relative inline-flex items-center leading-none tracking-tight text-ink ${className ?? ""}`}
     >
       <span className="sr-only">semicentric</span>
@@ -122,7 +133,7 @@ export function Wordmark({
         {letters(0, WORD.length)}
       </span>
       {mark}
-    </h1>
+    </Tag>
   );
 }
 
@@ -204,6 +215,9 @@ export function Links({
       >
         @semicentric
       </a>
+      <Link href="/papers" className={linkClass}>
+        papers
+      </Link>
     </div>
   );
 }

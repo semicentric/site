@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import localFont from "next/font/local";
+import SiteHeader from "../components/SiteHeader";
 import "./globals.css";
 
 const inter = Inter({
@@ -49,17 +50,26 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const Agentation =
+    process.env.NODE_ENV === "development"
+      ? (await import("agentation")).Agentation
+      : null;
+
   return (
     <html
       lang="en"
       className={`${inter.variable} ${instrumentSans.variable} h-full antialiased`}
     >
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        <SiteHeader />
+        {children}
+        {Agentation && <Agentation />}
+      </body>
     </html>
   );
 }

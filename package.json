@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "format:check": "bunx --package prettier@3.6.2 prettier --check app/papers",
+    "test": "bun test",
     "cards": "bun run scripts/generate-cards.tsx",
     "og": "bun run scripts/generate-og.tsx"
   },
@@ -25,6 +27,7 @@
     "@types/pg": "^8.20.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "agentation": "^3.1.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.1",
     "satori": "^0.26.0",

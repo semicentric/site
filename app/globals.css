@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./papers/page.css";
 
 @theme inline {
   --color-background: #f7f7f5;

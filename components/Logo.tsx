@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useHydrationSafeReducedMotion } from "./useHydrationSafeReducedMotion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -17,17 +18,25 @@ const RAYS = [
 ];
 
 const TRAIL = 2;
+const rayDuration = (index: number) => (index === TRAIL ? 0.6 : 0.45);
+const lastRay = RAYS.reduce(
+  (latest, ray, i) =>
+    ray.at + rayDuration(i) > RAYS[latest].at + rayDuration(latest) ? i : latest,
+  0,
+);
 
 export default function Logo({
   className,
   animated = false,
   delay = 0,
+  onAnimationComplete,
 }: {
   className?: string;
   animated?: boolean;
   delay?: number;
+  onAnimationComplete?: () => void;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useHydrationSafeReducedMotion();
 
   if (!animated || reduced) {
     return (
@@ -72,10 +81,11 @@ export default function Logo({
                 filter: "blur(0px)",
               }}
               transition={{
-                duration: trail ? 0.6 : 0.45,
+                duration: rayDuration(i),
                 delay: delay + ray.at,
                 ease: EASE,
               }}
+              onAnimationComplete={i === lastRay ? onAnimationComplete : undefined}
               style={{
                 transformOrigin: `${ORIGIN_X}px ${ORIGIN_Y}px`,
                 willChange: "transform, opacity, filter",
