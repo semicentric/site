@@ -12,6 +12,7 @@ type Paper = {
   slug: string;
   dimension?: string;
   title: string;
+  date: string;
   summary: string;
   figure?: Diagram;
 };
@@ -22,6 +23,7 @@ const papers: Paper[] = [
     dimension: "3D",
     title:
       "Instability of the 3+1 fermionic system with point interactions below the three-body Efimov threshold",
+    date: "2026-12-08",
     summary:
       "A computer-assisted proof of four-body collapse below the three-body threshold, plus an infinite tower of bound states in the hard-core model.",
     figure: "four-body",
@@ -31,11 +33,17 @@ const papers: Paper[] = [
     dimension: "2D–3D",
     title:
       "A purely four-body Efimov effect for three fermions in a plane and a particle in three dimensions",
+    date: "2026-12-08",
     summary:
       "A numerical map of the mixed-dimensional Efimov window, with a proof of the four-body effect at one mass ratio in the hard-core model.",
     figure: "mixed-dimensional",
   },
 ];
+
+const paperDate = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
 
 export default function PapersPage() {
   return (
@@ -75,6 +83,9 @@ export default function PapersPage() {
                     >
                       Source <span aria-hidden="true">↗</span>
                     </a>
+                    <time className="papers-date" dateTime={paper.date}>
+                      {paperDate.format(new Date(paper.date))}
+                    </time>
                   </div>
                 </article>
               </li>

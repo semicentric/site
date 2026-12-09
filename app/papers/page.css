@@ -81,6 +81,13 @@
   margin-top: 1.125rem;
 }
 
+.papers-date {
+  margin-inline-start: auto;
+  color: var(--color-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
 .papers-summary {
   max-width: 58ch;
   margin: 0.625rem 0 1rem;
@@ -93,7 +100,8 @@
 .papers-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.375rem;
+  align-items: center;
+  gap: 0 clamp(0.75rem, 2vw, 1.375rem);
   margin-top: auto;
 }
 
