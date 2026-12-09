@@ -15,7 +15,7 @@ export const contentType = "image/png";
 const PAPER = "#f7f7f5";
 const INK = "#101010";
 const CELL = 7.5;
-const CANVAS = { left: 270, top: 138, width: 660, height: 240 };
+const CANVAS = { left: 271, top: 180, width: 660, height: 240 };
 const SHEET = { width: 120, height: 162 };
 // Front to back. Each sheet pivots on a point below the stack, like a hand
 // of cards, so the back sheets fan out at the top.
@@ -133,7 +133,7 @@ export default async function Image() {
           style={{
             position: "absolute",
             left: 64,
-            top: 49,
+            top: 91,
             width: 1072,
             display: "flex",
             justifyContent: "center",
@@ -173,7 +173,7 @@ export default async function Image() {
           style={{
             position: "absolute",
             left: 64,
-            top: 412,
+            top: 454,
             width: 1072,
             display: "flex",
             justifyContent: "center",
