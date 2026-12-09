@@ -2,7 +2,6 @@
   padding-block: clamp(6.5rem, 9.8vw, 7.625rem)
     max(2.5rem, env(safe-area-inset-bottom));
   color: var(--color-ink);
-  --papers-ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .papers-list {
@@ -97,31 +96,28 @@
   font-weight: 500;
 }
 
-/* Hover only. Touch and reduced-motion get the still page. The figure's
-   motion itself runs in PaperFigure; this is the plate and link detail. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .papers-figure-art {
-    transition: scale 700ms var(--papers-ease);
-  }
+.papers-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
 
-  .papers-paper:is(:hover, :has(:focus-visible)) .papers-figure-art {
-    scale: 1.035;
-  }
+/* Hover arrows, timed like the landing page's card arrows (ProjectCard:
+   ARROW_ENTRANCE_S, CSS_EASE and TEXT_BLUR in components/entrance.ts). */
+.papers-actions span {
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
+@media (hover: hover) {
   .papers-actions span {
-    display: inline-block;
     opacity: 0;
-    filter: blur(4px);
-    translate: -0.2em 0.2em;
-    transition:
-      opacity 250ms var(--papers-ease),
-      filter 250ms var(--papers-ease),
-      translate 350ms var(--papers-ease);
+    filter: blur(6px);
   }
 
   .papers-actions a:is(:hover, :focus-visible) span {
     opacity: 1;
     filter: none;
-    translate: 0 0;
   }
 }

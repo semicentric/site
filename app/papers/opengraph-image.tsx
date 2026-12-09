@@ -1,13 +1,11 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { papers } from "./papers";
 
 // Same composition and palette as the site's main preview (public/og-image.png,
 // scripts/generate-og.tsx): wordmark, an ASCII drawing, headline. The drawing
-// is a fanned stack of manuscripts rather than any one paper's figure, and
-// the footer line is derived from the paper list, so the card stays true as
-// papers are added.
+// is a fanned stack of manuscripts rather than any one paper's figure, so the
+// card holds however many papers there are.
 
 export const alt =
   "semicentric Papers. An ASCII drawing of a fanned stack of manuscripts.";
@@ -16,7 +14,6 @@ export const contentType = "image/png";
 
 const PAPER = "#f7f7f5";
 const INK = "#101010";
-const MUTED = "#8c8b84";
 const CELL = 7.5;
 const CANVAS = { left: 270, top: 138, width: 660, height: 240 };
 const SHEET = { width: 120, height: 162 };
@@ -113,25 +110,12 @@ function manuscripts(): Glyph[] {
   return [...grid.values()];
 }
 
-const date = new Intl.DateTimeFormat("en-US", {
-  dateStyle: "long",
-  timeZone: "UTC",
-});
-
 export default async function Image() {
   const fonts = join(process.cwd(), "app/papers/og");
   const [display, mono] = await Promise.all([
     readFile(join(fonts, "instrument-sans-600.ttf")),
     readFile(join(fonts, "ibm-plex-mono-700.ttf")),
   ]);
-  const latest = papers
-    .map((paper) => paper.date)
-    .sort()
-    .at(-1);
-  const count = `${papers.length} ${papers.length === 1 ? "paper" : "papers"}`;
-  const footer = latest
-    ? `${count} · latest ${date.format(new Date(latest))}`
-    : count;
 
   return new ImageResponse(
     (
@@ -189,7 +173,7 @@ export default async function Image() {
           style={{
             position: "absolute",
             left: 64,
-            top: 398,
+            top: 412,
             width: 1072,
             display: "flex",
             justifyContent: "center",
@@ -199,22 +183,6 @@ export default async function Image() {
           }}
         >
           Papers
-        </div>
-        <div
-          style={{
-            position: "absolute",
-            left: 64,
-            top: 490,
-            width: 1072,
-            display: "flex",
-            justifyContent: "center",
-            fontFamily: "IBM Plex Mono",
-            fontSize: 18,
-            color: MUTED,
-            letterSpacing: "0.02em",
-          }}
-        >
-          {footer}
         </div>
       </div>
     ),
