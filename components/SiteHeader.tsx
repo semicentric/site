@@ -1,10 +1,43 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { animate, motion, useMotionValue, useTransform } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { EASE, Wordmark } from "./shared";
+import { useEffect, useState } from "react";
+import { TEXT_BLUR, TEXT_ENTRANCE } from "./entrance";
+import { Wordmark } from "./shared";
+
+function PapersLocation({ visible }: { visible: boolean }) {
+  const progress = useMotionValue(0);
+  const sharpOpacity = useTransform(progress, (value) => value * value);
+  const blurOpacity = useTransform(progress, (value) => 2 * value * (1 - value));
+
+  useEffect(() => {
+    if (!visible) return;
+    const entrance = animate(progress, 1, TEXT_ENTRANCE);
+    return () => entrance.stop();
+  }, [progress, visible]);
+
+  return (
+    <span className="site-location relative inline-flex gap-[inherit] text-sm font-medium text-body">
+      <motion.span
+        className="site-location-sharp inline-flex items-center gap-[inherit]"
+        style={{ opacity: sharpOpacity }}
+      >
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">papers</span>
+      </motion.span>
+      <motion.span
+        aria-hidden="true"
+        className="site-location-blur absolute inset-0 inline-flex items-center gap-[inherit]"
+        style={{ opacity: blurOpacity, filter: TEXT_BLUR }}
+      >
+        <span>/</span>
+        <span>papers</span>
+      </motion.span>
+    </span>
+  );
+}
 
 export default function SiteHeader() {
   const pathname = usePathname();
@@ -27,27 +60,7 @@ export default function SiteHeader() {
           />
         </Link>
         {pathname === "/papers" && (
-          <span className="site-location relative inline-flex gap-[inherit] text-sm font-medium text-body">
-            <motion.span
-              className="site-location-sharp inline-flex items-center gap-[inherit]"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: wordmarkComplete ? [0, 0.22, 1] : 0 }}
-              transition={{ duration: 0.45, times: [0, 0.2, 1], ease: EASE }}
-            >
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">papers</span>
-            </motion.span>
-            <motion.span
-              aria-hidden="true"
-              className="site-location-blur absolute inset-0 inline-flex items-center gap-[inherit] blur-[6px]"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: wordmarkComplete ? [0, 0.65, 0] : 0 }}
-              transition={{ duration: 0.45, times: [0, 0.2, 1], ease: EASE }}
-            >
-              <span>/</span>
-              <span>papers</span>
-            </motion.span>
-          </span>
+          <PapersLocation visible={wordmarkComplete} />
         )}
       </nav>
     </header>

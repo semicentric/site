@@ -1,7 +1,7 @@
 "use client";
 
 import ProjectCard, { type Project } from "./ProjectCard";
-import { AFTER_S } from "./shared";
+import { cardEntranceDelay } from "./entrance";
 
 const PROJECTS: Project[] = [
   {
@@ -35,7 +35,7 @@ export default function Projects() {
         <ProjectCard
           key={project.name}
           project={project}
-          delay={AFTER_S + 0.05 + i * 0.12 + (project.image ? 0 : 0.45)}
+          delay={cardEntranceDelay(i) + (project.image ? 0 : 0.45)}
         />
       ))}
     </section>

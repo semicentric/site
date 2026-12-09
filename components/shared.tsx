@@ -3,22 +3,25 @@
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import {
+  AFTER_S,
+  EASE,
+  LEAD_S,
+  LOGO_AT_S,
+  STEP_S,
+  TEXT_BLUR,
+  TEXT_ENTRANCE,
+  WORD,
+} from "./entrance";
 import Logo, { LOGO_RATIO } from "./Logo";
 import { useHydrationSafeReducedMotion } from "./useHydrationSafeReducedMotion";
 
-export const EASE = [0.22, 1, 0.36, 1] as const;
 export const EMAIL = "ops@semicentric.co";
 
 export const COPY = {
   lead: "semicentric is a security company. the machine in the cloud should answer to you, without knowing you.",
   what: "your data stays on the hardware you own, from the firmware on the board to the model in the cloud.",
 };
-
-const WORD = "semicentric".split("");
-const LEAD_S = 0.08;
-const STEP_S = 0.045;
-export const LOGO_AT_S = LEAD_S + (WORD.length - 1) * STEP_S + 0.08;
-export const AFTER_S = LOGO_AT_S + 0.28;
 
 export function In({
   children,
@@ -37,9 +40,9 @@ export function In({
   const Component = as === "p" ? motion.p : motion.div;
   return (
     <Component
-      initial={{ opacity: 0, filter: reduced ? "blur(0px)" : "blur(6px)" }}
+      initial={{ opacity: 0, filter: reduced ? "blur(0px)" : TEXT_BLUR }}
       animate={{ opacity: 1, filter: "blur(0px)" }}
-      transition={{ duration: 0.75, delay: reduced ? 0 : AFTER_S + delay, ease: EASE }}
+      transition={{ ...TEXT_ENTRANCE, delay: reduced ? 0 : AFTER_S + delay }}
       className={className}
       style={style}
     >

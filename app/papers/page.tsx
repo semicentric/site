@@ -1,4 +1,14 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
+import {
+  ARROW_ENTRANCE_S,
+  CARD_ENTRANCE,
+  CARD_TEXT_DELAY,
+  cardEntranceDelay,
+  CSS_EASE,
+  TEXT_BLUR,
+  TEXT_ENTRANCE,
+} from "../../components/entrance";
 import PaperFigure, { type Diagram } from "./PaperFigure";
 
 export const metadata: Metadata = {
@@ -45,19 +55,35 @@ const paperDate = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
+const paperMotion = {
+  "--papers-ease": CSS_EASE,
+  "--papers-plate-duration": `${CARD_ENTRANCE.duration}s`,
+  "--papers-copy-duration": `${TEXT_ENTRANCE.duration}s`,
+  "--papers-copy-offset": `${CARD_TEXT_DELAY}s`,
+  "--papers-arrow-duration": `${ARROW_ENTRANCE_S}s`,
+  "--papers-blur": TEXT_BLUR,
+} as CSSProperties;
+
 export default function PapersPage() {
   return (
-    <main className="papers-page px-6 sm:px-12">
+    <main className="papers-page px-6 sm:px-12" style={paperMotion}>
       <div className="papers-content">
         <h1 className="sr-only">Papers</h1>
 
         <ul className="papers-list">
-          {papers.map((paper) => {
+          {papers.map((paper, index) => {
             const linkContext = paper.dimension
               ? `${paper.dimension} paper`
               : paper.title;
             return (
-              <li key={paper.slug}>
+              <li
+                key={paper.slug}
+                style={
+                  {
+                    "--papers-delay": `${cardEntranceDelay(index)}s`,
+                  } as CSSProperties
+                }
+              >
                 <article className="papers-paper" aria-labelledby={paper.slug}>
                   <a
                     className="papers-title-link"

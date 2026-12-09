@@ -14,7 +14,14 @@ import {
   sweepOrder,
   type Cell,
 } from "./ascii";
-import { EASE } from "./shared";
+import {
+  ARROW_ENTRANCE_S,
+  CARD_ENTRANCE,
+  CARD_TEXT_DELAY,
+  CSS_EASE,
+  TEXT_BLUR,
+  TEXT_ENTRANCE,
+} from "./entrance";
 
 export type Project = {
   name: string;
@@ -472,7 +479,7 @@ export default function ProjectCard({ project, delay }: { project: Project; dela
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: reduced ? 0 : delay, ease: EASE }}
+        transition={{ ...CARD_ENTRANCE, delay: reduced ? 0 : delay }}
         className="relative aspect-[4/5] w-full overflow-hidden bg-black/[0.025]"
         style={{ contain: "paint" }}
       >
@@ -507,19 +514,21 @@ export default function ProjectCard({ project, delay }: { project: Project; dela
         />
       </motion.div>
       <motion.div
-        initial={{ opacity: 0, filter: reduced ? "blur(0px)" : "blur(6px)" }}
+        initial={{ opacity: 0, filter: reduced ? "blur(0px)" : TEXT_BLUR }}
         animate={{ opacity: 1, filter: "blur(0px)" }}
-        transition={{ duration: 0.75, delay: reduced ? 0 : delay + 0.35, ease: EASE }}
+        transition={{ ...TEXT_ENTRANCE, delay: reduced ? 0 : delay + CARD_TEXT_DELAY }}
         className="mt-3 flex items-center justify-between text-[15px]"
       >
         <span className={field ? "text-muted" : "text-ink"}>{project.name}</span>
         {project.href && (
           <span
             aria-hidden
-            className="text-muted [transition-property:opacity,filter] duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="text-muted [transition-property:opacity,filter]"
             style={{
               opacity: over ? 1 : 0,
-              filter: over ? "blur(0px)" : "blur(6px)",
+              filter: over ? "blur(0px)" : TEXT_BLUR,
+              transitionDuration: `${ARROW_ENTRANCE_S}s`,
+              transitionTimingFunction: CSS_EASE,
             }}
           >
             ↗
