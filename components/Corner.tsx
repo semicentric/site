@@ -19,7 +19,10 @@ export default function Corner() {
         <In delay={0.5} className="order-2 sm:order-1">
           {/* The waitlist's 0.5rem corners read as starting at their 45° point,
               r(1 - 1/√2) in from the box edge, so the links sit on that line. */}
-          <Links className="justify-between px-[calc(0.5rem*(1-1/sqrt(2)))] max-[380px]:text-[13px] sm:justify-start sm:px-0" />
+          {/* One row on phones: the four labels measure ~22.4em together, so
+              the size tracks the space left after the page gutters, the
+              corner inset and three 8px gaps (79px), up to the normal 14px. */}
+          <Links className="justify-between px-[calc(0.5rem*(1-1/sqrt(2)))] max-sm:flex-nowrap max-sm:gap-x-2 max-sm:text-[clamp(10.5px,calc((100vw-79px)/22.4),14px)] sm:justify-start sm:px-0" />
         </In>
         <In delay={0.58} className="order-1 w-full sm:order-2 sm:max-w-[17rem]">
           <Waitlist />

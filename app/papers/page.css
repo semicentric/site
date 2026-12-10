@@ -91,6 +91,7 @@
 
 .papers-date {
   margin-inline-start: auto;
+  white-space: nowrap;
   color: var(--color-body);
   font-size: 0.875rem;
   font-weight: 500;
@@ -108,6 +109,14 @@
   transition:
     opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
     filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Like the landing cards, touch never shows the arrows; dropping them also
+   keeps links and date on one row on small phones. */
+@media (hover: none) {
+  .papers-actions span {
+    display: none;
+  }
 }
 
 @media (hover: hover) {
