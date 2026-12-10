@@ -1,0 +1,350 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% ---------------------------------------------------------------------------
+% Certified values (certificate C1, ancillary file CERTIFICATE.md).
+\newcommand{\CERTALPHA}{6.33}
+\newcommand{\CERTETA}{8.644\times10^{-3}}   % certified upper bound -eta for <f,(D-2W)f>
+\newcommand{\CERTX}{30}        % support of the certified profile in x
+\newcommand{\ZENODODOI}{[Zenodo DOI]}   % placeholder for the archived code bundle
+% ---------------------------------------------------------------------------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Tdiag}{T_{\mathrm{diag}}}
+\newcommand{\Toff}{T_{\mathrm{off}}}
+\newcommand{\cP}{\mathcal{P}}
+
+\begin{document}
+
+\title[A four-body Efimov effect in a 2D--3D Fermi mixture]{A purely four-body Efimov effect for three fermions in a plane and a particle in three dimensions}
+
+\author[Nicholas Jaffer]{Nicholas Jaffer (\lowercase{plyght})}
+\address{[Address]}
+\email{plyght@semicentric.co}
+\date{\today}
+
+\begin{abstract}
+We predict a purely four-body Efimov effect in a mixed-dimensional Fermi mixture. Three identical fermions of mass $M$ confined to a plane interact resonantly (zero range, infinite scattering length) with a fourth particle of mass $m$ that moves freely in three dimensions, the mixed-dimensional setting of Nishida and Tan. Numerically, for
+\[
+6.291\pm0.001<M/m<6.3511,
+\]
+the four-body problem has an imaginary scaling exponent, in the sector of total in-plane angular momentum $l=0$ that is odd under in-plane reflection, while no three-body subsystem has an Efimov effect. At $M/m=6.33$ the exponent is $S_0\simeq0.42$, so successive tetramers have energy ratio $e^{2\pi/S_0}\approx3\times10^6$. The window is found with three separate discretisations of the same reduced equation. We then prove the effect within a rigorous zero-range model. We define the mixed-dimensional quadratic form of Moser--Seiringer type, and show it is the unitary Bethe--Peierls energy. We prove that it is bounded below if and only if its zero-energy charge form is nonnegative. We prove that the $2+1$ subsystem is stable exactly for $M/m\le a_c(2;1)\in(6.3511,6.3512)$. We also identify the scale-invariant charge form, with all constants, with the integral operator used in the numerics. A single computer-assisted inequality at $M/m=\CERTALPHA$ then implies that the $3+1$ form is unbounded below, and that, with a four-body hard core, the Hamiltonian has infinitely many four-body bound states accumulating at zero, with energies given exactly by zeros of $K_{iS}$.
+\end{abstract}
+
+\maketitle
+
+% ===========================================================================
+\section{Introduction}
+
+\subsection*{Efimov physics in mixed dimensions}
+Resonantly interacting particles have universal few-body physics, controlled by symmetry, mass ratios and dimension \cite{BraatenHammer2006}. Nishida and Tan \cite{NishidaTan2008,NishidaTan2009} introduced \emph{mixed-dimensional} mixtures, in which one species is confined to a plane or a line while the other moves in three dimensions, and the two interact through a three-dimensional resonance. For two identical fermions confined to a plane and one particle in 3D (the $2+1$ problem in 2D--3D), they found a three-body Efimov effect for $M/m>6.35$, in the channel of in-plane angular momentum $l=1$ \cite{NishidaTan2008}.
+
+In three dimensions, Castin, Mora and Pricoupenko \cite{CMP2010} discovered a \emph{purely four-body} Efimov effect for three identical fermions and a lighter particle, for $13.384<M/m<13.607$, below the $2+1$ threshold. Bazak and Petrov \cite{BazakPetrov2017} found the five-body analogue. A rigorous counterpart of the four-body instability in 3D is given in our companion paper \cite{FourBody3D}.
+
+\subsection*{The prediction}
+Numerically, the same phenomenon occurs in the 2D--3D mixture: three heavy fermions in the plane plus one light particle in 3D have a four-body Efimov effect in the window
+\[
+a_c(3;1)=6.291\pm0.001<M/m<a_c(2;1)=6.3511.
+\]
+The window has width $0.060$, against $0.223$ in 3D (about $3.7$ times narrower); relative to the $2+1$ threshold it is $0.95\%$ against $1.64\%$. The Efimov channel has $l=0$ and is odd under in-plane reflection, unlike the 3D channel $L=1$ even parity.
+
+This is not the first four-body Efimov-type effect in mixed dimensions: Nishida \cite{Nishida2025} found a different, ``semisuper'' one. In his system two bosons confined to a plane interact with two-component fermions in three dimensions at infinite scattering length, tuned so that one boson and a resonant fermion pair form a three-body bound state at zero energy; the exchange of the pair between the bosons then gives binding energies $E_n\sim e^{-2(\pi n/\gamma)^2}$. The effect found here needs no such three-body tuning, and its spectrum has the usual geometric Efimov scaling. Tetramers in reduced dimensions were studied before at finite scattering length \cite{YinZhangZhang2011,LiuPengCui2022,GivoisTononiPetrov2024,LiuShiZaccantiCui2024,ShiCui2026}. To our knowledge, the four-body problem of this mixture at unitarity has not been computed before (Section~\ref{sec:novelty}).
+
+\subsection*{The rigorous side}
+The zero-range model is defined by a quadratic form in the style of Moser and Seiringer \cite{MoserSeiringer2017} (Definition~\ref{def:form}). We prove:
+\begin{itemize}
+\item \textbf{Theorem~\ref{thm:BP}.} On functions satisfying the unitary Bethe--Peierls condition, in the anisotropic contact distance $r_i=(\mu|y_i|^2+z^2)^{1/2}$, the form equals twice the kinetic energy.
+\item \textbf{Theorem~\ref{thm:iff}.} The form is bounded below iff it is nonnegative iff the zero-energy charge form $\cP_N$ is nonnegative. A negative value of $\cP_N$ on a single bounded charge gives collapse.
+\item \textbf{Theorem~\ref{thm:21}.} The $2+1$ form is nonnegative iff $M/m\le a_c(2;1)$, with $a_c(2;1)\in(6.3511,6.3512)$ proved by an explicit series in interval arithmetic.
+\item \textbf{Theorem~\ref{thm:ident}.} The scale-invariant charge form equals $4\sqrt2\pi^4\langle f,(D-2W)f\rangle$, where $D-2W$ is the operator used in the numerics.
+\item \textbf{Theorem~\ref{thm:B}.} For $M/m\le a_c(2;1)$ the hyperangular operator exists. With a four-body hard core, the negative spectrum is exactly $\{-t_n(S_j)^2/R_0^2\}$ with $K_{iS_j}(t_n)=0$.
+\end{itemize}
+With a certified value $\langle f,(D-2W)f\rangle\le-\CERTETA<0$ at $M/m=\CERTALPHA$ (Section~\ref{sec:cap}), this proves the four-body Efimov effect at that mass ratio.
+
+% ===========================================================================
+\section{The model}\label{sec:model}
+
+Units $\hbar=1$, light mass $m=1$, heavy mass $M=a$; $\mu:=a/(1+a)$. The $N$ heavy fermions have in-plane positions $\rho_i\in\R^2$; the light particle is at $(\rho_0,z)\in\R^3$. Contact of $i$ with the light particle means $\rho_i=\rho_0$, $z=0$. After removing the in-plane centre of mass, the relative variables are $y_i=\rho_i-\rho_0\in\R^2$ and $z\in\R$, with conjugate momenta $k_i\in\R^2$ (the physical heavy momenta) and $p_z$. The kinetic energy is $\frac12h$ with
+\begin{equation}\label{eq:h}
+h(k,p_z)=\frac1a\sum_{i=1}^N|k_i|^2+\Big|\sum_{i=1}^Nk_i\Big|^2+p_z^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:coercive}
+$h(k,p_z)\ge\frac1a|k|^2+p_z^2$.
+\end{lemma}
+\begin{proof}
+The in-plane part is $\sum_{ij}A_{ij}k_i\cdot k_j$ with $A=\frac1aI+J$, $J\ge0$.
+\end{proof}
+
+For fixed $p=(p_1,\dots,p_{N-1})$ with $P=\sum p_i$, completing the square gives
+\begin{equation}\label{eq:kappa}
+h(p,k_N,p_z)+\nu=\mu^{-1}|k_N+\mu P|^2+p_z^2+\kappa_\nu(p)^2,\qquad \kappa_\nu^2=\frac1a\sum|p_i|^2+\frac{|P|^2}{1+a}+\nu .
+\end{equation}
+
+\begin{definition}\label{def:form}
+For $\nu>0$ let $G_\nu=(h+\nu)^{-1}$. A charge is $\xi\in H^{1/2}_{\rm as}(\R^{2N-2})$. Its potential is
+$\widehat{G_\nu\xi}(k,p_z)=G_\nu(k,p_z)\sum_i(-1)^{i+1}\hat\xi(k_1,..,\widehat{k_i},..,k_N)$. Set $L_\nu=2\pi^2\mu\kappa_\nu$,
+\begin{gather*}
+\Tdiag^\nu(\xi)=\int|\hat\xi|^2L_\nu,\qquad
+\Toff^\nu(\xi)=(N-1)\pi\int\overline{\hat\xi(s,\vec q)}\hat\xi(t,\vec q)\,\big(h(s,t,\vec q,0)+\nu\big)^{-1/2}\dd s\dd t\dd\vec q,\\
+D(F_0)=\{w+G_\nu\xi:\ w\in H^1_{\rm as}(\R^{2N+1}),\ \xi\in H^{1/2}_{\rm as}\},\quad
+F_0(u)=\langle w,(h+\nu)w\rangle-\nu\|u\|^2+N(\Tdiag^\nu+\Toff^\nu)(\xi).
+\end{gather*}
+\end{definition}
+The factor $\pi(h_0+\nu)^{-1/2}$ is $\int_\R G_\nu\dd p_z$. The diagonal coefficient is fixed by $\int_{\R^2\times\R}(G_\nu-G_{\nu'})\dd k_N\dd p_z=L_{\nu'}-L_\nu$. Substitute $k_N=\sqrt\mu k'-\mu P$; the factor $\mu$ is the Jacobian. Unitarity means that no $\nu$-independent term is added.
+
+\begin{lemma}\label{lem:basic}
+\begin{enumerate}
+\item ($\nu$-independence) $D(F_0)$ and $F_0$ do not depend on $\nu>0$.
+\item (Dilations) For $(U_\lambda u)(y,z)=\lambda^{(2N+1)/2}u(\lambda y,\lambda z)$, $U_\lambda D(F_0)=D(F_0)$ and $F_0(U_\lambda u)=\lambda^2F_0(u)$.
+\item (Exchange bound) $|\Toff^\nu(\xi)|\le C\int|p||\hat\xi|^2$; hence $\cP_N:=\Tdiag^0+\Toff^0$ is continuous on $H^{1/2}_{\rm as}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) is the proof of \cite[Lemma 2.3]{FourBody3D}, with the $q_N$-integral replaced by the $(k_N,p_z)$-integral. The cross terms after the $p_z$-integral are bounded by the Hilbert--Schmidt kernel $(1+|s|^2+|t|^2)^{-3/2}$ on $L^2(\R^2)$.
+(2) $U_\lambda G_\nu\xi=G_{\lambda^2\nu}\xi^{(\lambda)}$ with $\hat\xi^{(\lambda)}(p)=\lambda^{-(2N+1)/2+2}\hat\xi(p/\lambda)$; every term scales as $\lambda^2$.
+(3) $h_0\ge(|s|^2+|t|^2)/a$, and the Schur test for $|s|^{-1/2}(|s|^2+|t|^2)^{-1/2}|t|^{-1/2}$ on $L^2(\R^2)$, with test function $|t|^{-1}$, gives a bounded operator.
+\end{proof}
+
+\begin{theorem}[Bethe--Peierls identification]\label{thm:BP}
+Use mass-weighted coordinates $X$, in which the kinetic energy is $-\frac12\Delta_X$ and the contact sets $\Pi_i$ are linear subspaces of codimension three with Euclidean distance $r_i=(\mu|y_i|^2+z^2)^{1/2}$. Let $\psi$ be smooth off the contact sets, compactly supported away from $0$ and from the pairwise intersections, antisymmetric, and of the form $\psi=\xi_i/r_i+w_i^{(0)}+r_iw_i^{(1)}$ near $\Pi_i$ with $w_i^{(0)}|_{\Pi_i}=0$ (unitary Bethe--Peierls). Then $\psi\in D(F_0)$ and $F_0(\psi)=2\langle\psi,H_0\psi\rangle$, where $H_0$ is the kinetic energy computed off the contact sets.
+\end{theorem}
+
+% ===========================================================================
+\section{Main results}\label{sec:results}
+
+A charge is \emph{admissible} if $\hat\xi$ is bounded, antisymmetric and supported in a compact subset of $\R^{2N-2}\setminus\{0\}$.
+
+\begin{theorem}[Stability criterion]\label{thm:iff}
+Let $N\ge2$, $a>0$.
+\begin{enumerate}
+\item For all $u=w+G_\nu\xi\in D(F_0)$: $F_0(u)\ge N\cP_N(\xi)$.
+\item The following are equivalent: $F_0$ is bounded below; $F_0\ge0$; $\cP_N\ge0$ on $H^{1/2}_{\rm as}$; $\cP_N\ge0$ on admissible charges.
+\item If $\cP_N(\xi)<0$ for an admissible $\xi$, then $F_0(U_\lambda G_0\xi)/\|U_\lambda G_0\xi\|^2\to-\infty$ as $\lambda\to\infty$, within the symmetry sector of $\xi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[The $2+1$ subsystem]\label{thm:21}
+Let $N=2$, $c'=((1+2a)/(a(1+a)))^{1/2}$, and
+\[
+\Lambda_1(a)=1-\frac{1}{2\sqrt2\pi c'}\sum_{n\ \rm odd}\binom{2n}{n}4^{-n}\cdot\frac{2\pi}{2^n}\binom{n}{\frac{n-1}2}\cdot\frac{\sqrt\pi\,\Gamma(\frac{2n+1}4)}{\Gamma(\frac{2n+3}4)}\cdot\mu^{n-\frac12}.
+\]
+Then $\cP_2\ge\Lambda_1(a)\Tdiag^0$, and the constant is sharp. $\Lambda_1$ is strictly decreasing, and $\Lambda_1(6.3511)>0>\Lambda_1(6.3512)$. Hence the $2+1$ form is nonnegative iff $a\le a_c(2;1)$, where $a_c(2;1)=6.35111207\ldots\in(6.3511,6.3512)$.
+\end{theorem}
+
+For $N=3$ use the variables of the numerics: $R=(|k_2||k_3|)^{1/2}$, $x=\ln(|k_2|/|k_3|)$, $\varphi=\varphi_3-\varphi_2$, so $\dd^2k_2\dd^2k_3=R^3\dd R\dd\varphi_2\dd x\dd\varphi$. Define on $L^2(\R\times\T,\dd x\dd\varphi)$
+\begin{gather*}
+d(x,\varphi)=\frac\mu\pi e^{-x/2}\Big[\frac{e^{2x}+1}{2a}+\frac{e^{2x}+1+2e^x\cos\varphi}{2(1+a)}\Big]^{1/2},\\
+(Wf)(x,\varphi)=\frac{e^{il\varphi}}{4\pi^2}\int_\R\!\dd x'\!\int_\T\!\dd\varphi'\,\frac{e^{3(x-x')/4}f(x',\varphi')}{\sqrt{b}},\quad
+b=\frac{e^{2x}+1+e^{-2x'}}{2a}+\frac{|e^{x-i\varphi}+1+e^{-x'+i\varphi'}|^2}{2},
+\end{gather*}
+and $D$ = multiplication by $d$. A profile $f$ is \emph{admissible} if it is bounded, vanishes for $|x|>X$, and satisfies $f(-x,-\varphi)=-e^{-il\varphi}f(x,\varphi)$.
+
+\begin{theorem}[Identification]\label{thm:ident}
+For admissible $f$ and real $w\in C_c^\infty(\R)$, $w_L=w(\cdot/L)$, the charge $\hat\xi_L=e^{il\varphi_2}R^{-5/2}f(x,\varphi)w_L(\ln R)$ is admissible, and
+\[
+\lim_{L\to\infty}\frac{\cP_3(\xi_L)}{\|w_L\|^2}=4\sqrt2\,\pi^4\,\langle f,(D-2W)f\rangle .
+\]
+Consequently, if $\langle f,(D-2W)f\rangle<0$, the $3+1$ form is unbounded below in the sector of in-plane angular momentum $l$ (and in the reflection sector of $f$, if it has one).
+\end{theorem}
+
+\begin{theorem}[Efimov spectrum with a four-body hard core]\label{thm:B}
+Let $N=3$ and $0<a\le a_c(2;1)$. The hyperangular operator $A$ (Friedrichs extension of $-\Delta_{S^6}+\frac{25}4$ on the Bethe--Peierls core on $S^6$) is self-adjoint and bounded below, and $\sigma_{\rm ess}(A)\subset[0,\infty)$. For $a<a_c(2;1)$, $A$ has compact resolvent. With a Dirichlet condition at hyperradius $R_0$, in any symmetry sector,
+\[
+\sigma(H_{R_0})\cap(-\infty,0)=\bigcup_{-S_j^2\in\sigma(A)\cap(-\infty,0)}\{-t_n(S_j)^2/R_0^2:\ K_{iS_j}(t_n)=0\}.
+\]
+If $F_0(u)<0$ for some $u$ in the sector, then $\inf\sigma(A)<0$ there, and $H_{R_0}$ has infinitely many negative eigenvalues accumulating at $0$, with $\#\{E<-\epsilon\}\sim\sum_j\frac{S_j}{2\pi}\ln\frac1{R_0^2\epsilon}$. If the negative eigenvalue $-S_0^2$ is unique and simple, $E_{n+1}/E_n\to e^{-2\pi/S_0}$.
+\end{theorem}
+
+\begin{corollary}[Four-body Efimov effect, computer-assisted]\label{cor:main}
+At $a=\CERTALPHA$\footnote{The certified point is $\alpha_0=\mathrm{fl}(6.33)=6.33000000000000007105\ldots$, the IEEE binary64 number nearest to $6.33$.} there is an explicit admissible $f$, with $l=0$ and odd under $\varphi\mapsto-\varphi$, such that $\langle f,(D-2W)f\rangle\le-\CERTETA<0$ (Section~\ref{sec:cap}). Hence, at $M/m=\CERTALPHA$:
+\begin{itemize}
+\item the 2D--3D $3+1$ unitary form is unbounded below in the sector $l=0$, reflection-odd;
+\item all $2+1$ subsystems are stable;
+\item with a four-body hard core there are infinitely many four-body bound states accumulating at $0$.
+\end{itemize}
+\end{corollary}
+
+% ===========================================================================
+\section{Numerical evidence}\label{sec:numerics}
+
+The lowest eigenvalue of $M_0=1-D^{-1/2}(2W)D^{-1/2}$ on the antisymmetric subspace was computed with three separate discretisations of the same reduced equation:
+\begin{itemize}
+\item code A (\texttt{m31.py}): Gauss--Legendre panels in $x$, uniform in $\varphi$;
+\item code B (\texttt{m31b.py}): hyperangle variables with geometric panels;
+\item code C (\texttt{mx\_independent.py}), written separately: a full-grid code with an exact antisymmetry projector.
+\end{itemize}
+The bottom of the continuum is the $2+1$ value $\Lambda_1(a)$ of Theorem~\ref{thm:21} (e.g.\ $\Lambda_1(6)=0.038308$), which vanishes at $a_c(2;1)$.
+
+\begin{center}
+\begin{tabular}{lccc}
+$M/m$ & $\lambda_{\min}(M_0)$, $l=0$ & continuum ($2+1$) & \\ \hline
+6.00 & $0.0331$ & $0.0383$ & bound below continuum\\
+6.28 & $0.00125$ & & \\
+6.29 & $0.00012$ & & \\
+6.292 & $-0.00011$ & & Efimov\\
+6.30 & $-0.00101$ & $0.0055$ & \\
+6.34 & $-0.0055$ & $0.0012$ &\\
+\end{tabular}
+\end{center}
+
+Codes A and B give $a_c(3;1)=6.29106$ and $6.2912$. Code C agrees with A to six digits at equal truncation. The $2+1$ benchmark from the same derivation gives $6.35111$, matching \cite{NishidaTan2008} and Theorem~\ref{thm:21}. The Efimov exponent is $S_0\simeq0.42$ at $6.33$ ($e^{2\pi/S_0}\approx3\times10^6$).
+
+The Efimov state has $l=0$ and is odd under in-plane reflection. In $l=1,\dots,4$ there is no eigenvalue below the continuum. Two numerical artefacts were found and eliminated:
+\begin{itemize}
+\item coarse $x$-panels double the attraction, as also seen in 3D;
+\item a cancellation in $\cos(\pi/2-\beta)$ produced spurious eigenvalues.
+\end{itemize}
+A Nyström eigenvalue is not a variational bound, which is why the proof uses a certified quadratic-form value.
+
+% ===========================================================================
+\section{Proofs}\label{sec:proofs}
+
+\subsection{Theorem~\ref{thm:iff}}
+\emph{Domain lemma.} For admissible $\xi$, $G_0\xi\in L^2$, $(G_0-G_\nu)\xi\in H^1$, and $F_0(G_0\xi)=N\cP_N(\xi)$. On the support, $h\ge c(r_0^2+|k_N|^2+p_z^2)$ and $\int_{\R^3}(r_0^2+|v|^2)^{-2}<\infty$. Let $\nu\downarrow0$ as in \cite[Lemma 4.1]{FourBody3D}.
+
+(1) For every $\nu>0$, $F_0(u)\ge-\nu\|u\|^2+N(\Tdiag^\nu+\Toff^\nu)(\xi)$. As $\nu\downarrow0$, $\Tdiag^\nu\downarrow\Tdiag^0$ by monotone convergence. $\Toff^\nu\to\Toff^0$ by dominated convergence, with majorant $|\hat\xi(s,\vec q)||\hat\xi(t,\vec q)|\pi\sqrt a(|s|^2+|t|^2)^{-1/2}$, which is integrable by Lemma~\ref{lem:basic}(3).
+
+(2) Density of admissible charges in $H^{1/2}_{\rm as}$ and continuity of $\cP_N$ give the equivalence, together with (3) and (1).
+
+(3) Use the domain lemma and dilations. Rotations, reflections and $z\mapsto-z$ commute with $h$, with the symmetrised potential and with $U_\lambda$.
+
+\subsection{Theorem~\ref{thm:21}}
+Write $\xi(s)=|s|^{-3/2}g(\ln|s|,\theta_s)$. Then $\int|s||\xi|^2=\|g\|^2$ and
+\[
+\cP_2=2\pi^2\mu c'\|g\|^2+\frac{\pi}{\sqrt2}\iint\bar g(\sigma,\theta_s)g(\tau,\theta_t)\big(\mu^{-1}\cosh(\tau-\sigma)+\cos(\theta_t-\theta_s)\big)^{-1/2},
+\]
+a convolution in $(\sigma,\theta)$. Expanding in $\cos\theta/(\mu^{-1}\cosh u)$, the channel-$l$ kernel is
+\[
+H_l(u)=\sum_n(-1)^n\binom{2n}{n}4^{-n}a_{ln}\mu^{n+1/2}\operatorname{sech}^{n+1/2}u,\qquad a_{ln}=\int_0^{2\pi}\cos(l\theta)\cos^n\theta\dd\theta\ge0,
+\]
+with $a_{ln}=0$ unless $n\equiv l\pmod 2$. Each $\operatorname{sech}^\gamma$ is positive and positive definite. Hence:
+\begin{itemize}
+\item even channels are $\ge2\pi^2\mu c'$;
+\item odd channels are bounded below by their value at $l=1$ and Fourier variable $0$, using $a_{l+2,n}\le a_{ln}$;
+\item that value is $2\pi^2\mu c'\Lambda_1$, by $\int_\R\operatorname{sech}^\gamma=\sqrt\pi\Gamma(\gamma/2)/\Gamma((\gamma+1)/2)$.
+\end{itemize}
+Each term of the series is a positive constant times $\mu^{n-1}\cdot a/\sqrt{1+2a}$, which is increasing in $a$. The two signs are enclosed by summing the series in interval arithmetic with a geometric tail bound. The values are $\Lambda_1(6.3511)=1.30317\times10^{-6}$ and $\Lambda_1(6.3512)=-9.49196\times10^{-6}$, each with Arb radius below $10^{-20}$.
+
+\subsection{Theorem~\ref{thm:ident}}
+By antisymmetry, $\Toff^0(\xi)=-2\pi\int\bar\xi(k_2,k_3)\xi(k_3,k)h_0^{-1/2}$. With $h_0=2B$, $L_0=2\sqrt2\pi^3Rd$, and the substitution $k=|k_3|e^{-x'}e^{i(\varphi_3+\varphi')}$ (so $\dd^2k=|k|^2\dd x'\dd\varphi'$), one finds:
+\begin{itemize}
+\item $\Tdiag^0(\xi_L)=4\sqrt2\pi^4\|w_L\|^2\langle f,Df\rangle$;
+\item $\Toff^0(\xi_L)=-8\sqrt2\pi^4\iint\bar f\,\mathcal W f\,C_L\big(\tfrac{x+x'}2\big)$,
+\end{itemize}
+where $\mathcal W$ is the kernel of $W$ and $C_L(\tau)=\int w_L(t)w_L(t+\tau)\dd t$. On the support, $b\ge1/(2a)$ and $|x|,|x'|\le X$, so all integrands are bounded with compact support. Since $C_L(\tau)/\|w_L\|^2\to1$ uniformly, the limit follows by dominated convergence. Apply Theorem~\ref{thm:iff}(3).
+
+\subsection{Theorem~\ref{thm:BP}}
+\begin{enumerate}
+\item The single-layer potentials $G^\nu_i\xi_i=(-\Delta_X+\nu)^{-1}(4\pi\xi_i\delta_{\Pi_i})$ have the expansion $\xi_i/r_i-A^\nu_i\xi_i+O(r_i)$. Green's formula gives $\langle\psi,-\Delta_X\psi\rangle=\|\nabla w\|^2+\nu\|w\|^2-\nu\|\psi\|^2+Q^G_\nu(\xi)$.
+\item The same function is $w+G_\nu\xi^{\rm MS}$ in Definition~\ref{def:form}, because the potentials coincide.
+\item Both forms are $\nu$-independent, so their difference $K$ is a $\nu$-independent function of the charges.
+\item As $\nu\to\infty$, the exchange terms vanish and both diagonal terms are $c_{1,2}\sqrt\nu+o(1)$. This forces $c_1=c_2$ and $K=0$.
+\end{enumerate}
+This is the argument of \cite[Remark 4.6]{FourBody3D} in dimension $2N+1$.
+
+\subsection{Theorem~\ref{thm:B}}
+This follows the construction of \cite[Section~4]{FourBody3D}. In mass-weighted coordinates all contact sets are linear subspaces of $\R^7$. The cosine between contact normals is $\mu$, and the normal space of every $\Pi_i$ contains the $z$-axis. Homogeneous IMS localisation reduces the lower bound to three local models:
+\begin{itemize}
+\item free;
+\item a single contact, where $\int r^{-2}|\nabla(r\psi)|^2\ge0$;
+\item the mixed $2+1$ model in $\R^5$ tensored with $\R^2$.
+\end{itemize}
+For the last, Theorem~\ref{thm:BP} with $N=2$ and Theorem~\ref{thm:21} give $\Phi_{\rm diag}+\Phi_{\rm exch}\ge\Lambda_1\Phi_{\rm diag}$. A Hardy remainder follows with constant $\sigma_3=9\Lambda_1/(4(18+\Lambda_1))$:
+\begin{itemize}
+\item the potential term uses the three-dimensional Hardy inequality jointly in the 2D plane variable and the transverse radius, because the plane carries no Hardy inequality of its own;
+\item the regular part uses Hardy in $\R^5$, with constant $4/9$.
+\end{itemize}
+The radial identity with $\psi=R^{-3}u\Theta$ and the Fermi--Ferretti--Teta analysis of $-u''+(\nu-\frac14)R^{-2}u$ on $(R_0,\infty)$ \cite{FermiFerrettiTeta2023} give the spectrum. The bridge from $F_0<0$ to $\inf\sigma(A)<0$ uses Theorem~\ref{thm:BP} and density of the Bethe--Peierls core in $D(F_0)$, where the removed sets have zero capacity.
+
+% ===========================================================================
+\section{The computer-assisted step}\label{sec:cap}
+The trial profile is $f(x,\varphi)=\sum_{m=1}^{12}\sin(m\varphi)\,g_m(|x|)$, where each $g_m$ is a piecewise polynomial of degree at most $3$ on the $30$ unit panels of $[0,\CERTX]$. It has exact binary64 coefficients (ancillary file \texttt{trial31\_6.33.npz}). It is odd in $\varphi$ and even in $x$, hence satisfies $f(-x,-\varphi)=-f(x,\varphi)$. We enclose $\langle f,Df\rangle$ and the four exchange pieces $I_{\pm\pm}$ of $\langle f,Wf\rangle$ rigorously. In $x$ we use Gauss--Legendre quadrature with Bernstein-ellipse remainder bounds. In $\varphi$ we use the periodic trapezoid rule with a strip-analyticity remainder bound. The suprema of the kernel on complex neighbourhoods are bounded in ball arithmetic (Arb), and all sums are rounded outward. At $a=\CERTALPHA$ this gives $\langle f,Df\rangle\le 2.0000006032$ and $\langle f,Wf\rangle\ge 1.0043227637$, hence $\langle f,(D-2W)f\rangle\le-\CERTETA<0$. The floating-point value is $-8.727\times10^{-3}$, and an independent implementation reproduces it.
+
+\subsection*{Ancillary files}
+The code, the trial profile, the stored outputs and the certificate are provided as ancillary files (bundle \texttt{mixed-dim-efimov-code}; also archived at \ZENODODOI). The bundle's file \texttt{SHA256SUMS} lists the SHA-256 hash of every file; those of the key files are:
+\begin{center}\footnotesize
+\begin{tabular}{ll}
+\texttt{m31.py} (code A) & \texttt{35bb4ce31aa23a6cb24d7ae6788d05b9f10122bd8583d4dd81adb50382df1c30}\\
+\texttt{m31b.py} (code B) & \texttt{b9dee02b93efb5a2c4e118a4c92bf3765699f5aedd78de68a4ff7d289e36bbec}\\
+\texttt{mx\_independent.py} (code C) & \texttt{981bd1221a02c6a635755546f67d2cb717929297132f178102f441be48296cf8}\\
+\texttt{threshold.py} & \texttt{4cf0fbd62677792d879728c713172a4adba92a6bd4eeaa8ff1264e6589976270}\\
+\texttt{ac21\_arb.py} & \texttt{f3ac8a03b6d91a3940e4aed9dc8af211fea372cafefbb84bdc1a101e6ae52002}\\
+\texttt{mxcert.py} & \texttt{f41bab6dbcce2dbf3d5c8d34c31a9b14a5bb58ab14f5b4649b07dbb7f530c805}\\
+\texttt{combine.py} & \texttt{682ca51919152148a2f6535c871774bcfc30c1a176b05728370d67bedf94927f}\\
+\texttt{ia.py} & \texttt{80717abc09248e740aff4acedc07fe3a8188fdd5cade286aec79c40a767e0274}\\
+\texttt{CERTIFICATE.md} & \texttt{06b81b44c4b98352f0249414544c1525c39d911caaa3da71263438545dcc94b5}\\
+\texttt{final\_combine.txt} & \texttt{8fff6ebfdda045be53332b86709b6d5274618500e5f6300dda60726d77594447}\\
+\texttt{trial31\_6.33.npz} & \texttt{f5e8e51364ede31b208dec409670c2a5b4465902e125759ccd6e70ab72889343}
+\end{tabular}
+\end{center}
+\texttt{mxcert.py} computes the rigorous enclosures (using the interval arithmetic \texttt{ia.py}), \texttt{combine.py} assembles the stored results in \texttt{results/} into the bound of Corollary~\ref{cor:main}, \texttt{CERTIFICATE.md} states the certificate, its lemmas and the reproduction commands, and \texttt{README.md} gives the commands with expected outputs and run times. \texttt{ac21\_arb.py} computes the Arb enclosures of $\Lambda_1(6.3511)$ and $\Lambda_1(6.3512)$, and \texttt{threshold.py} the floating-point thresholds.
+
+% ===========================================================================
+\section{Discussion}\label{sec:novelty}
+
+\subsection*{Novelty}
+\begin{itemize}
+\item This is not the first four-body Efimov-type effect in mixed dimensions: Nishida \cite{Nishida2025} found a different, ``semisuper'' one, with binding energies $E_n\sim e^{-2(\pi n/\gamma)^2}$, driven by a three-body bound state at zero energy and the exchange of a resonant fermion pair. Tetramers in reduced dimensions were studied before at finite scattering length: in mixed dimensions with heavy atoms in separate tubes or disks, in the Born--Oppenheimer approximation \cite{YinZhangZhang2011}; in two dimensions \cite{LiuPengCui2022,GivoisTononiPetrov2024}; and in quasi-two and quasi-low dimensions \cite{LiuShiZaccantiCui2024,ShiCui2026}. Universal $1+2$ bound states in planar waveguides were found in \cite{PricoupenkoPedri2010}. To our knowledge, the four-body problem of the 2D--3D mixture has not been computed at unitarity. Searches included forward citations of \cite{NishidaTan2008,NishidaTan2009}, the review \cite{NishidaTan2011} and the works above.
+\item Rigorous results on Efimov physics with particles of different dimensionality exist for regular short-range potentials, and they prove \emph{absence} of the Efimov effect in those settings \cite{BarthBitterVugalter2021,HundertmarkSchulzVugalter2024,SchulzZalczer2025}. In particular, \cite{SchulzZalczer2025} disproves a confinement-induced Efimov effect predicted by physicists. Our setting is different: zero-range interactions at infinite three-dimensional scattering length (the Nishida--Tan universal limit), whose scale invariance is what allows an imaginary exponent. We found no rigorous treatment of mixed-dimensional many-body \emph{contact} interactions; Definition~\ref{def:form} appears to be new.
+\item For the three-dimensional unitary $N+1$ problem, Correggi, Finco and Teta \cite{CFT2015} write the energy form as a regular part plus a charge form, and prove stability from positivity of the charge form; this is the sufficient direction. We did not find the converse, and hence the equivalence of Theorem~\ref{thm:iff}(2), stated in \cite{CDFMT2012,CFT2015,MoserSeiringer2017}; their stability and instability theorems are sufficient conditions.
+\end{itemize}
+
+\subsection*{Experimental relevance}
+No natural pair sits in the window:
+\begin{itemize}
+\item ${}^{40}$K/${}^6$Li $=6.644$ is above the $2+1$ threshold;
+\item ${}^{40}$K/${}^7$Li $=5.696$ and ${}^{53}$Cr/${}^9$Be $=5.874$ are below the window.
+\end{itemize}
+A weak in-plane optical lattice on the heavy species raises its effective mass. Conversely, lowering the effective mass ratio of K--Li by about $5\%$ would enter the window, as proposed in 3D \cite{CMP2010}.
+
+\subsection*{Open questions}
+\begin{itemize}
+\item The value of $S_0$ and the uniqueness of the Efimov channel.
+\item Stability for $a<6.291$. By Theorem~\ref{thm:iff} this is equivalent to $\cP_3\ge0$, i.e.\ $D-2W_S\ge0$ for all real $S$ and all $l$.
+\item A five-body window in the $4+1$ problem.
+\end{itemize}
+
+% ===========================================================================
+\section*{Use of AI}
+The proofs, the computer-assisted certificates and the numerical computations in this paper were developed with substantial assistance from AI agents (Anthropic's Claude), working under the direction of the author(s). Each analytic step was checked by at least one separate AI referee that re-derived it independently, and each interval-arithmetic certificate was re-run by a separate AI auditor. The certificate documents, the code, the trial functions, the stored outputs and the reproduction scripts (with SHA-256 hashes) are provided as ancillary files; independent re-runs reproduced all certificate terms. The arguments have not yet been checked by a human specialist in mathematical physics. The author(s) take full responsibility for the content.
+
+% ===========================================================================
+\begin{thebibliography}{99}
+\bibitem{BarthBitterVugalter2021} S.~Barth, A.~Bitter and S.~Vugalter, \emph{The absence of the Efimov effect in systems of one- and two-dimensional particles}, J. Math. Phys. \textbf{62} (2021), 123502. doi:10.1063/5.0033524.
+\bibitem{SchulzZalczer2025} M.~R.~Schulz and S.~Zalczer, \emph{Absence of the confinement-induced Efimov effect: a direct proof in a specific geometry}, Lett. Math. Phys. \textbf{115} (2025), 135. doi:10.1007/s11005-025-02019-7.
+\bibitem{BazakPetrov2017} B.~Bazak and D.~S.~Petrov, Phys. Rev. Lett. \textbf{118} (2017), 083002.
+\bibitem{BraatenHammer2006} E.~Braaten and H.-W.~Hammer, Phys. Rep. \textbf{428} (2006), 259--390.
+\bibitem{CMP2010} Y.~Castin, C.~Mora and L.~Pricoupenko, Phys. Rev. Lett. \textbf{105} (2010), 223201.
+\bibitem{CFT2015} M.~Correggi, D.~Finco and A.~Teta, \emph{Energy lower bound for the unitary $N+1$ fermionic model}, Europhys. Lett. \textbf{111} (2015), 10003. doi:10.1209/0295-5075/111/10003. arXiv:1502.02597.
+\bibitem{CDFMT2012} M.~Correggi, G.~Dell'Antonio, D.~Finco, A.~Michelangeli and A.~Teta, Rev. Math. Phys. \textbf{24} (2012), 1250017.
+\bibitem{FermiFerrettiTeta2023} D.~Fermi, D.~Ferretti and A.~Teta, \emph{Rigorous derivation of the Efimov effect in a simple model}, Lett. Math. Phys. \textbf{113} (2023), 113. arXiv:2306.12157.
+\bibitem{FourBody3D} N. Jaffer, \emph{Instability of the $3+1$ fermionic system with point interactions below the three-body Efimov threshold}, companion paper.
+\bibitem{GivoisTononiPetrov2024} J.~Givois, A.~Tononi and D.~S.~Petrov, \emph{Heavy-light $N+1$ clusters of two-dimensional fermions}, SciPost Phys. \textbf{17} (2024), 050.
+\bibitem{HundertmarkSchulzVugalter2024} D.~Hundertmark, M.~R.~Schulz and S.~Vugalter, \emph{Why a system of three bosons on separate lines can not exhibit the confinement induced Efimov effect}, arXiv:2411.19263 (2024).
+\bibitem{LiuPengCui2022} R.~Liu, C.~Peng and X.~Cui, \emph{Universal tetramer and pentamer in two-dimensional fermionic mixtures}, Phys. Rev. Lett. \textbf{129} (2022), 073401. arXiv:2202.01437.
+\bibitem{LiuShiZaccantiCui2024} R.~Liu, T.~Shi, M.~Zaccanti and X.~Cui, \emph{Universal clusters in quasi-two-dimensional ultracold Fermi mixtures}, Phys. Rev. Research \textbf{6} (2024), L042004. arXiv:2407.17702.
+\bibitem{MoserSeiringer2017} T.~Moser and R.~Seiringer, Commun. Math. Phys. \textbf{356} (2017), 329--355.
+\bibitem{Nishida2025} Y.~Nishida, \emph{Semisuper Efimov effect induced by resonant pair exchange in mixed dimensions}, Phys. Rev. A \textbf{111} (2025), L051306. arXiv:2503.23909.
+\bibitem{NishidaTan2008} Y.~Nishida and S.~Tan, Phys. Rev. Lett. \textbf{101} (2008), 170401. arXiv:0806.2668.
+\bibitem{NishidaTan2009} Y.~Nishida and S.~Tan, Phys. Rev. A \textbf{79} (2009), 060701.
+\bibitem{NishidaTan2011} Y.~Nishida and S.~Tan, \emph{Liberating Efimov physics from three dimensions}, Few-Body Syst. \textbf{51} (2011), 191. arXiv:1104.2387.
+\bibitem{PricoupenkoPedri2010} L.~Pricoupenko and P.~Pedri, \emph{Universal $(1+2)$-body bound states in planar atomic waveguides}, Phys. Rev. A \textbf{82} (2010), 033625. arXiv:0812.3718.
+\bibitem{ShiCui2026} T.~Shi and X.~Cui, \emph{Effective scatterings and universal clusters of heteronuclear ultracold mixtures in quasi-low dimensions}, Phys. Rev. A \textbf{114} (2026), 033311. doi:10.1103/pvs9-zrqf. arXiv:2606.02988.
+\bibitem{YinZhangZhang2011} T.~Yin, P.~Zhang and W.~Zhang, \emph{Stable heteronuclear few-atom bound states in mixed dimensions}, Phys. Rev. A \textbf{84} (2011), 052727. arXiv:1104.4352.
+\end{thebibliography}
+
+\end{document}

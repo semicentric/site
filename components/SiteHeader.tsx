@@ -7,7 +7,14 @@ import { useEffect, useState } from "react";
 import { TEXT_BLUR, TEXT_ENTRANCE } from "./entrance";
 import { Wordmark } from "./shared";
 
-function PapersLocation({ visible }: { visible: boolean }) {
+function PapersLocation({
+  visible,
+  linked,
+}: {
+  visible: boolean;
+  /** On a paper, "papers" leads back to the index. */
+  linked: boolean;
+}) {
   const progress = useMotionValue(0);
   const sharpOpacity = useTransform(progress, (value) => value * value);
   const blurOpacity = useTransform(progress, (value) => 2 * value * (1 - value));
@@ -25,7 +32,16 @@ function PapersLocation({ visible }: { visible: boolean }) {
         style={{ opacity: sharpOpacity }}
       >
         <span aria-hidden="true">/</span>
-        <span aria-current="page">papers</span>
+        {linked ? (
+          <Link
+            href="/papers"
+            className="pointer-events-auto transition-colors duration-150 ease-out [@media(hover:hover)]:hover:text-ink"
+          >
+            papers
+          </Link>
+        ) : (
+          <span aria-current="page">papers</span>
+        )}
       </motion.span>
       <motion.span
         aria-hidden="true"
@@ -43,7 +59,8 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const [wordmarkComplete, setWordmarkComplete] = useState(false);
 
-  if (pathname !== "/" && pathname !== "/papers") return null;
+  const papers = pathname === "/papers" || pathname.startsWith("/papers/");
+  if (pathname !== "/" && !papers) return null;
 
   return (
     <header className="pointer-events-none absolute inset-x-0 top-10 z-10 px-6 sm:top-14 sm:px-12">
@@ -59,8 +76,11 @@ export default function SiteHeader() {
             onAnimationComplete={() => setWordmarkComplete(true)}
           />
         </Link>
-        {pathname === "/papers" && (
-          <PapersLocation visible={wordmarkComplete} />
+        {papers && (
+          <PapersLocation
+            visible={wordmarkComplete}
+            linked={pathname !== "/papers"}
+          />
         )}
       </nav>
     </header>

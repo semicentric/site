@@ -1,0 +1,694 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% ---------------------------------------------------------------------------
+% Certified values (see Section 5 and the ancillary files).
+% \CERTLO is the left end of the certified interval [\CERTLO, 13.607).
+\newcommand{\CERTALPHA}{13.5}
+\newcommand{\CERTETA}{2.198\times10^{-3}}
+\newcommand{\CERTLO}{13.39}
+\newcommand{\ZENODODOI}{[Zenodo DOI]}   % placeholder for the archived code bundle
+% ---------------------------------------------------------------------------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Tdiag}{T_{\mathrm{diag}}}
+\newcommand{\Toff}{T_{\mathrm{off}}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\ez}{\mathbf{e}_z}
+\newcommand{\no}{\mathbf{n}}
+
+\begin{document}
+
+\title[Four-body collapse of the $3+1$ fermionic unitary gas]{Instability of the $3+1$ fermionic system with point interactions below the three-body Efimov threshold}
+
+\author[Nicholas Jaffer]{Nicholas Jaffer (\lowercase{plyght})}
+\address{[Address]}
+\email{plyght@semicentric.co}
+
+\date{\today}
+
+\begin{abstract}
+We consider $N$ identical spinless fermions of mass $M$ interacting with one particle of mass $m$ through zero-range interactions at infinite scattering length. The model is defined by the quadratic form of Moser and Seiringer. We prove a general criterion: if the zero-energy Skornyakov--Ter-Martirosian charge form admits a negative direction among bounded, compactly supported charges, then the energy form is unbounded from below. Such a direction exists if the scale-invariant (angular) charge form is negative for a single admissible angular profile. For $N=3$ we identify this angular form, with all normalisations, with the operator $M_{s=0}$ of Castin, Mora and Pricoupenko. Combined with computer-assisted estimates of explicit quadratic-form values, this shows that the Moser--Seiringer energy form of the $3+1$ system is unbounded below for every mass ratio $M/m\in[\CERTLO,13.607)$, whose left end lies within $0.006$ of the numerically predicted onset $13.384$. Below the three-body threshold $13.607$ all $2+1$ subsystems are stable. For $N=3$ the model was known to be stable for $M/m<5.29$ and unstable for $M/m>13.607$; to our knowledge, ours is the first rigorous instability result strictly inside this window. The collapse is a genuinely four-body effect, the fall to the centre that underlies the four-body Efimov effect predicted by Castin, Mora and Pricoupenko. We also construct the hyperangular operator of the $3+1$ problem for all mass ratios up to $13.607$, with the regular choice at three-body coincidences. With this regular choice at three-body coincidences and a Dirichlet four-body hard core, we show that the Hamiltonian is bounded from below and that, at $M/m=\CERTALPHA$, it has infinitely many four-body bound states accumulating at zero, whose energies are given exactly by zeros of modified Bessel functions $K_{iS_j}$ of imaginary order. We do not compute the exponents $S_j$, and we do not prove that the negative eigenvalue of the hyperangular operator is unique. To our knowledge, this is the first rigorous four-body Efimov effect for a three-dimensional zero-range system; it is proved for the model with a four-body hard core.
+\end{abstract}
+
+\maketitle
+
+% ===========================================================================
+\section{Introduction}
+
+\subsection{Efimov physics and zero-range models}
+Particles that interact through a short-range potential with an infinite (resonant) two-body scattering length show universal behaviour, governed only by symmetry and mass ratios \cite{BraatenHammer2006}. The most striking example is the Efimov effect \cite{Efimov1970,Efimov1973}: three bosons at unitarity have infinitely many three-body bound states, with energies accumulating at zero in a geometric sequence $E_{n+1}/E_n\to e^{-2\pi/s_0}$. The mathematical theory of the Efimov effect for short-range potentials is well developed \cite{Yafaev1974,Sobolev1993,Tamura1991}. In the zero-range idealisation, which physicists use routinely, the three-body Hamiltonian at unitarity is not bounded from below (Thomas effect): a three-body boundary condition, or a regularisation, is needed. Rigorous constructions of zero-range Hamiltonians showing the Efimov effect appeared only recently \cite{BastiTeta2017,FermiFerrettiTeta2023,BastiFerrettiTeta2026}.
+
+For two identical fermions of mass $M$ and a third particle of mass $m$ (the $2+1$ problem), Pauli repulsion competes with the induced attraction. The three-body Efimov effect appears only for $M/m>\alpha_c(2;1)\simeq 13.607$ \cite{Efimov1973,KartavtsevMalykh2007}. Correspondingly, the zero-range $2+1$ quadratic form at unitarity is bounded from below exactly for $M/m<\alpha_c(2;1)$ \cite{CDFMT2012}.
+
+\subsection{The four-body Efimov effect}
+Castin, Mora and Pricoupenko \cite{CMP2010} studied three identical fermions of mass $M$ and a fourth particle of mass $m$ at unitarity (the $3+1$ problem). They predicted numerically a \emph{purely four-body} Efimov effect for
+\[
+  \alpha_c(3;1)\simeq 13.384 < M/m < \alpha_c(2;1)\simeq 13.607,
+\]
+in the sector of total angular momentum $l=1$ and even parity. In this window no three-body subsystem has an Efimov effect, yet the four-body problem has an imaginary scaling exponent $s=iS$ and therefore falls to the centre. Bazak and Petrov \cite{BazakPetrov2017} extended this to the $4+1$ problem, with a five-body Efimov effect for $13.279<M/m<13.384$. In his recent review of open problems for zero-range Fermi gases, Castin \cite[\S3]{Castin2025} states the stability criterion: the model is self-adjoint and bounded below iff all scaling exponents are real. He stresses that the continuation of the sequence of critical mass ratios to larger $N$ is mathematically open.
+
+\subsection{The stability problem for $N+1$ fermions}
+Moser and Seiringer \cite{MoserSeiringer2017} proved that the $N+1$ fermionic quadratic form at any scattering length is bounded from below, uniformly in $N$, provided $m/M\ge 0.36$, i.e.\ $M/m\le 2.77$. For fixed $N$ better bounds are available: for $N=3$, stability holds for $M/m<5.29$ \cite{CDFMT2012,CFT2015}. Instability was known only for $M/m>13.607$, inherited from the $2+1$ subsystem \cite{CDFMT2012}. For $N=3$ and $5.29<M/m<13.607$ (and the analogous windows for $N\ge4$) the question is open: in the words of \cite{MoserSeiringer2018}, ``for larger systems of fermions even the question of stability is generally open''. See also \cite{CFT2015,FincoTeta2012,Minlos2011,MinlosRemark2011,MoserSeiringer2018}.
+
+A four-body Efimov effect is not generic. For four bosons with short-range pair potentials, no two-body zero-energy resonance and an empty negative continuous spectrum, Gridnev \cite{Gridnev2013} proved that there are only finitely many bound states, so no four-body Efimov effect occurs in that setting. For the $2+2$ fermionic problem at unitarity, Endo and Castin \cite{EndoCastin2015} found that there is no four-body Efimov effect when neither mass ratio exceeds the three-body threshold.
+
+\subsection{Main results}
+We prove the following results.
+\begin{itemize}
+\item \textbf{Theorem~\ref{thm:abstract} (general $N$).} If the zero-energy charge form $\Tdiag^0+\Toff^0$ takes a negative value on some bounded charge with compact support in $\R^{3(N-1)}\setminus\{0\}$, then the Moser--Seiringer form at unitarity is unbounded from below in the corresponding symmetry sector.
+\item \textbf{Proposition~\ref{prop:angular} (angular reduction, $N\ge3$).} Such a charge exists whenever the \emph{angular} (scale-invariant) charge form $\mathfrak p_N$ is negative on a single bounded angular profile supported in a cone where all momenta are comparable.
+\item \textbf{Theorem~\ref{thm:31} ($N=3$).} For the $l=1$, even-parity ansatz of \cite{CMP2010}, $\mathfrak p_3$ is a positive multiple of the quadratic form of the operator $M_{s=0}$ of \cite{CMP2010}, with every normalisation derived. Hence instability at a given mass ratio follows from one rigorous evaluation $\langle\Phi,M_0\Phi\rangle<0$ for an explicit $\Phi$. We certify this at $\alpha=\CERTALPHA$ and, by certified $\alpha$-windows, for every $\alpha\in[\CERTLO,13.607)$ (Corollary~\ref{cor:cap} and Section~\ref{sec:cap}). So the Moser--Seiringer energy form is unbounded below on this interval.
+\item \textbf{Theorems~\ref{thm:A} and~\ref{thm:B} (Efimov spectrum with a four-body hard core).} For $\alpha\le\alpha_c(2;1)$ the shifted hyperangular operator $A$ on $S^8$ exists, is bounded below and has $\sigma_{\rm ess}(A)\subset[0,\infty)$ (compact resolvent for $\alpha<\alpha_c(2;1)$). With a Dirichlet condition at hyperradius $a$, the negative spectrum is exactly $\{-t_n(S_j)^2/a^2\}$, where the $t_n$ are the zeros of $K_{iS_j}$. Through Proposition~\ref{prop:bridgeA}, the certificate gives infinitely many four-body bound states at $\alpha=\CERTALPHA$ (Corollary~\ref{cor:efimov}).
+\end{itemize}
+The proof of the instability results uses only trial states and the scaling of the form. It needs no spectral information on $M_0$, in particular no control of its essential spectrum, and no hyperspherical decomposition. A heuristic version of this mechanism is the starting point of \cite{CMP2010}; our contribution is a complete proof within the rigorous framework of \cite{MoserSeiringer2017}, together with the derivation that links the two.
+
+% ===========================================================================
+\section{The model}\label{sec:model}
+
+We follow \cite{MoserSeiringer2017}. Take $N\ge2$ fermions of mass $1$ and one particle of mass $\mu_0>0$. In the notation of \cite{MoserSeiringer2017}, $\mu_0=m$; we write $\mu_0=1/\alpha$, where $\alpha=M/m$ is the physical mass ratio. After removing the centre of mass, with relative coordinates $y_i=x_i-x_0$ and conjugate momenta $q_i\in\R^3$, the kinetic energy is $\frac{\mu_0+1}{2\mu_0}$ times the operator with symbol
+\begin{equation}\label{eq:h}
+  h(q_1,\dots,q_N)=\sum_{i=1}^N q_i^2+c\sum_{1\le i<j\le N} q_i\cdot q_j,
+  \qquad c:=\frac{2}{\mu_0+1}=\frac{2\alpha}{1+\alpha}.
+\end{equation}
+For a plane wave of total momentum zero, $\sum_i k_ix_i+k_0x_0=\sum_ik_iy_i$, so $q_i$ coincides with the physical momentum $k_i$ of the $i$-th fermion.
+
+\begin{lemma}\label{lem:coercive}
+$h(q)\ge \frac{\mu_0}{\mu_0+1}|q|^2=\frac{1}{1+\alpha}|q|^2$ for all $q\in\R^{3N}$.
+\end{lemma}
+\begin{proof}
+$h(q)=\sum_{i,j}A_{ij}\,q_i\cdot q_j$ with $A=(1-\tfrac c2)I+\tfrac c2 J$, where $J$ is the all-ones $N\times N$ matrix. Since $J\ge0$, $A\ge (1-\frac c2)I=\frac{\mu_0}{\mu_0+1}I$.
+\end{proof}
+
+For $\nu>0$ let $G_\nu(q):=(h(q)+\nu)^{-1}$. A \emph{charge} is $\xi\in L^2_{\rm as}(\R^{3(N-1)})$, antisymmetric under permutations of its $N-1$ variables. Its potential is the function with Fourier transform
+\begin{equation}\label{eq:pot}
+  \widehat{G_\nu\xi}(q_1,\dots,q_N)=G_\nu(q)\sum_{i=1}^N(-1)^{i+1}\hat\xi(q_1,\dots,\widehat{q_i},\dots,q_N),
+\end{equation}
+where $\widehat{q_i}$ means that $q_i$ is omitted. Set
+\begin{gather}
+  L_\nu(p_1,\dots,p_{N-1})=2\pi^2\Big(\frac{\mu_0(\mu_0+2)}{(\mu_0+1)^2}\sum_{i}p_i^2+\frac{2\mu_0}{(\mu_0+1)^2}\sum_{i<j}p_i\cdot p_j+\nu\Big)^{1/2},\label{eq:L}\\
+  \Tdiag^\nu(\xi)=\int|\hat\xi(s,\vec q)|^2L_\nu(s,\vec q)\dd s\dd\vec q,\qquad
+  \Toff^\nu(\xi)=(N-1)\int\overline{\hat\xi(s,\vec q)}\,\hat\xi(t,\vec q)\,G_\nu(s,t,\vec q)\dd s\dd t\dd\vec q,\label{eq:T}
+\end{gather}
+with $\vec q=(q_1,\dots,q_{N-2})$. The quadratic form at infinite scattering length is
+\begin{gather}
+  D(F_0)=\{u=w+G_\nu\xi:\ w\in H^1_{\rm as}(\R^{3N}),\ \xi\in H^{1/2}_{\rm as}(\R^{3(N-1)})\},\label{eq:DF}\\
+  F_0(u)=\langle w,(h+\nu)w\rangle-\nu\|u\|^2+N\big(\Tdiag^\nu(\xi)+\Toff^\nu(\xi)\big).\label{eq:F}
+\end{gather}
+This is \cite[(2.3)--(2.7)]{MoserSeiringer2017} with $\alpha_{\rm MS}=0$. The physical energy of $u$ is $F_0(u)$ times $\frac{\mu_0+1}{2\mu_0}$.
+
+\begin{lemma}[Independence of $\nu$]\label{lem:nu}
+The set $D(F_0)$ and the value $F_0(u)$ do not depend on $\nu>0$. Precisely: if $u=w+G_\nu\xi$ with $w\in H^1_{\rm as}$, $\xi\in H^{1/2}_{\rm as}$ and $\nu'>0$, then $u=w'+G_{\nu'}\xi$ with $w'\in H^1_{\rm as}$, and the right side of \eqref{eq:F} is the same for $(w,\nu)$ and $(w',\nu')$.
+\end{lemma}
+
+This is used in \cite{MoserSeiringer2017}; for completeness we include a proof. Its core is the identity $N(\Tdiag^{\nu}+\Toff^{\nu}-\Tdiag^{\nu'}-\Toff^{\nu'})(\xi)=\int|\Sigma\hat\xi|^2(G_{\nu'}-G_\nu)$, where $\Sigma\hat\xi$ is the sum in \eqref{eq:pot}.
+
+\begin{proof}
+\emph{Step 1: an explicit integral.} Fix $p=(p_1,\dots,p_{N-1})$. Completing the square in $q_N$,
+\[
+  h(p,q_N)+\nu=(q_N+b)^2+\kappa_\nu(p)^2,\qquad b=\tfrac c2\sum_ip_i,\qquad
+  \kappa_\nu^2=\Big(1-\tfrac{c^2}{4}\Big)\sum_i p_i^2+\Big(c-\tfrac{c^2}{2}\Big)\sum_{i<j}p_i\cdot p_j+\nu .
+\]
+Since $1-c^2/4=\mu_0(\mu_0+2)/(\mu_0+1)^2$ and $c-c^2/2=2\mu_0/(\mu_0+1)^2$, we get $L_\nu=2\pi^2\kappa_\nu$. The function $G_\nu-G_{\nu'}$ is absolutely integrable in $q_N$, so we may shift $q_N\mapsto q_N-b$. With $A=\kappa_\nu^2$ and $B=\kappa_{\nu'}^2$ this gives
+\begin{equation}\label{eq:keyint}
+  \int_{\R^3}\big(G_\nu-G_{\nu'}\big)\dd q_N=\int_{\R^3}\frac{(B-A)\dd q}{(q^2+A)(q^2+B)}
+  =4\pi(B-A)\frac{\pi}{2(\sqrt A+\sqrt B)}=L_{\nu'}(p)-L_\nu(p).
+\end{equation}
+Here we used $\int_0^\infty q^2\dd q/((q^2+A)(q^2+B))=\pi/(2(\sqrt A+\sqrt B))$.
+
+\emph{Step 2: the domain.} Let $g:=(G_\nu-G_{\nu'})\xi$. Then $\hat g=(\nu'-\nu)G_\nu G_{\nu'}\Sigma\hat\xi$, where $\Sigma\hat\xi$ is the sum in \eqref{eq:pot}. By Lemma~\ref{lem:coercive}, $(1+|q|^2)G_\nu^2G_{\nu'}^2\le C\,G_\nu^{3}$. Also $\int G_\nu^3\dd q_N=\pi^2/(4\kappa_\nu^3)\le \pi^2/(4\nu^{3/2})$. Hence $\|g\|_{H^1}^2\le C\|\xi\|^2_{L^2}$, so $w'=w+g\in H^1_{\rm as}$ and $u=w'+G_{\nu'}\xi$.
+
+\emph{Step 3: the identity.} Write $F^\nu$ for the right side of \eqref{eq:F}. Note $(h+\nu')\hat g=(\nu'-\nu)\widehat{G_\nu\xi}$. Expand $\langle w',(h+\nu')w'\rangle$ and $\nu'\|u\|^2=\nu'\|w+G_\nu\xi\|^2$, and use
+\[
+\langle w,(h+\nu')g\rangle=(\nu'-\nu)\langle w,G_\nu\xi\rangle,\qquad
+\langle g,(h+\nu')g\rangle=(\nu'-\nu)\langle g,G_\nu\xi\rangle .
+\]
+All terms containing $w$ cancel, and since $g-G_\nu\xi=-G_{\nu'}\xi$,
+\[
+F^{\nu'}(u)-F^\nu(u)=-(\nu'-\nu)\langle G_{\nu'}\xi,G_\nu\xi\rangle+N\big[(\Tdiag^{\nu'}-\Tdiag^\nu)+(\Toff^{\nu'}-\Toff^\nu)\big](\xi).
+\]
+
+\emph{Step 4.} Let $W:=(\nu'-\nu)G_\nu G_{\nu'}=G_\nu-G_{\nu'}$, a function symmetric in $q_1,\dots,q_N$. Expand $\langle G_{\nu'}\xi,G_\nu\xi\rangle=\int|\Sigma\hat\xi|^2G_\nu G_{\nu'}$ into $N$ squared terms and $N(N-1)$ ordered cross terms.
+\begin{itemize}
+\item By permutation symmetry of $W$, each squared term equals $\int|\hat\xi(p)|^2(\int W\dd q_N)\dd p$, which by \eqref{eq:keyint} is $\frac{1}{\nu'-\nu}(\Tdiag^{\nu'}-\Tdiag^{\nu})(\xi)$.
+\item For $i<j$, the cross term $(-1)^{i+1}(-1)^{j+1}\overline{\hat\xi(\dots\widehat{q_i}\dots)}\hat\xi(\dots\widehat{q_j}\dots)$ is rewritten as follows: move $q_j$ to the first slot of the first factor ($j-2$ transpositions) and $q_i$ to the first slot of the second ($i-1$ transpositions). The total sign is $(-1)^{2i+2j+1}=-1$, and the result is $-\overline{\hat\xi(s,\vec q)}\hat\xi(t,\vec q)$ with the remaining $N-2$ variables $\vec q$ in the same order. The same holds for $i>j$.
+\end{itemize}
+Let $I:=\int\overline{\hat\xi(s,\vec q)}\hat\xi(t,\vec q)W$, which is real by the symmetry $s\leftrightarrow t$. Then $(\nu'-\nu)\langle G_{\nu'}\xi,G_\nu\xi\rangle=N(\Tdiag^{\nu'}-\Tdiag^\nu)-N(N-1)I$. Since $\Toff^{\nu'}-\Toff^{\nu}=-(N-1)I$, we get $F^{\nu'}(u)=F^\nu(u)$.
+
+\emph{Absolute convergence.} The diagonal part is bounded using $|\sqrt B-\sqrt A|\le|\nu'-\nu|^{1/2}$. For the cross part, Lemma~\ref{lem:coercive} gives $|W|\le C(1+|s|^2+|t|^2+|\vec q|^2)^{-2}$. For fixed $\vec q$ this kernel is Hilbert--Schmidt in $(s,t)$, uniformly in $\vec q$, so $|I|\le C\|\xi\|_{L^2}^2$. Every expansion above is therefore of absolutely convergent integrals.
+\end{proof}
+
+\begin{remark}[Scaling]\label{rem:scaling}
+For $\lambda>0$ let $(U_\lambda u)(y)=\lambda^{3N/2}u(\lambda y)$. If $u=w+G_\nu\xi$, then $U_\lambda u=U_\lambda w+G_{\lambda^{2}\nu}\xi^{(\lambda)}$ with $\widehat{\xi^{(\lambda)}}(p)=\lambda^{-3N/2+2}\hat\xi(p/\lambda)$, up to the Fourier normalisation. Both $\Tdiag+\Toff$ and $\langle w,(h+\nu)w\rangle$ are homogeneous, and with Lemma~\ref{lem:nu} this gives $U_\lambda D(F_0)=D(F_0)$ and $F_0(U_\lambda u)=\lambda^2F_0(u)$ \cite[\S2.1]{MoserSeiringer2017}.
+\end{remark}
+
+% ===========================================================================
+\section{Main results}\label{sec:results}
+
+\begin{definition}
+A charge $\xi$ is \emph{admissible} if $\hat\xi$ is bounded, antisymmetric and supported in a compact subset of $\R^{3(N-1)}\setminus\{0\}$. For admissible $\xi$, define the zero-energy charge form
+\[
+  \mathcal P_N(\xi):=\Tdiag^0(\xi)+\Toff^0(\xi),
+\]
+i.e.\ \eqref{eq:T} at $\nu=0$. Both integrals converge absolutely (Lemma~\ref{lem:dom}).
+\end{definition}
+
+\begin{theorem}[General criterion]\label{thm:abstract}
+Let $N\ge2$ and $\mu_0>0$. If $\mathcal P_N(\xi)<0$ for some admissible $\xi$, then
+\[
+  \inf_{0\ne u\in D(F_0)}\frac{F_0(u)}{\|u\|^2}=-\infty .
+\]
+Moreover, $u=U_\lambda G_0\xi$ with $\lambda\to\infty$ is a minimising family. If $\hat\xi$ transforms under rotations and parity according to a given representation, so does every $U_\lambda G_0\xi$. Hence the form is unbounded below within the corresponding symmetry sector.
+\end{theorem}
+
+For $N\ge3$ and $d:=3(N-1)$, an \emph{angular profile} is a bounded measurable antisymmetric function $\Xi$ on $\R^{d}\setminus\{0\}$ that is homogeneous of degree $0$ and supported in a cone
+\[
+  \cC_\delta:=\{p\in\R^d:\ |p_i|\ge\delta|p|\ \text{ for all } i\},\qquad \delta>0 .
+\]
+Define the \emph{angular charge form}
+\begin{equation}\label{eq:pN}
+  \mathfrak p_N(\Xi):=2\pi^2\!\int_{S^{d-1}}|\Xi|^2\ell\dd\sigma+(N-1)\!\int_{S^{3N-1}}\frac{\overline{\Xi(s,\vec q)}\,\Xi(t,\vec q)}{\big(a(\theta)b(\theta)\big)^{(d+1)/2}h(\theta)}\dd\sigma(\theta).
+\end{equation}
+Here $\ell=L_0/(2\pi^2)$; $\theta=(s,t,\vec q)\in S^{3N-1}$; $a=|(s,\vec q)|$, $b=|(t,\vec q)|$; and $\Xi$ is evaluated at the projections, by homogeneity.
+
+\begin{proposition}[Angular reduction, $N\ge3$]\label{prop:angular}
+Let $\Xi$ be an angular profile and $w\in C_c^\infty(\R)$ real with $w\not\equiv0$. Set $w_L(t)=w(t/L)$ and
+\[
+  \hat\xi_L(p):=\Xi(p)\,|p|^{-(d+1)/2}\,w_L(\ln|p|).
+\]
+Then $\xi_L$ is admissible, $\mathfrak p_N(\Xi)$ is finite, and $\mathcal P_N(\xi_L)/\|w_L\|^2_{L^2(\R)}\to\mathfrak p_N(\Xi)$ as $L\to\infty$. In particular, if $\mathfrak p_N(\Xi)<0$, the form $F_0$ is unbounded below.
+\end{proposition}
+
+For $N=3$ we use the variables of \cite{CMP2010}: for $(k_1,k_2)\in\R^6$,
+\[
+\rho=(k_1^2+k_2^2)^{1/2},\qquad x=\ln(k_2/k_1),\qquad u=\hat k_1\cdot\hat k_2,\qquad \no_{12}=\frac{k_1\wedge k_2}{|k_1\wedge k_2|}.
+\]
+The CMP operator in the even-parity $l=1$ sector at $s=0$ acts on $L^2((0,\infty)\times(-1,1),\dd x\dd u)$ by
+\begin{equation}\label{eq:M0}
+(M_0\Phi)(x,u)=d(x,u)\Phi(x,u)+\int_0^\infty\!\!\dd x'\!\int_{-1}^1\!\!\dd u'\,\cK(x,u;x',u')\Phi(x',u'),
+\end{equation}
+where
+\[
+d(x,u)=\Big[\frac{1+2\alpha}{(1+\alpha)^2}+\frac{\alpha u}{(1+\alpha)^2\cosh x}\Big]^{1/2},
+\qquad
+\cK=\sum_{\varepsilon,\varepsilon'=\pm1}K_+(\varepsilon x,u;\varepsilon'x',u'),
+\]
+\[
+K_+(x,u;x',u')=\frac{(\lambda\lambda')^{3/2}}{[(1+\lambda^2)(1+\lambda'^2)]^{1/4}}\,\frac{1}{2\pi^2}\int_0^{2\pi}\frac{\cos\varphi\dd\varphi}{1+\lambda^2+\lambda'^2+c(\lambda u+\lambda'u'+\lambda\lambda'\mathcal D)},
+\]
+with $\lambda=e^x$, $\lambda'=e^{x'}$ and $\mathcal D=uu'+\sqrt{1-u^2}\sqrt{1-u'^2}\cos\varphi$. This is \cite[eqs.~(14),(15)]{CMP2010} at $S=0$, $l=1$, $m_l=0$, since $\langle1,0|e^{i\varphi L_x}|1,0\rangle=\cos\varphi$.
+
+\begin{theorem}[The $3+1$ system]\label{thm:31}
+Let $N=3$. Let $\Phi:(0,\infty)\times(-1,1)\to\R$ be bounded and measurable, with $\Phi=0$ for $x>X$, and extend it evenly in $x$. Then
+\[
+\Xi_\Phi(k_1,k_2):=(\ez\cdot\no_{12})(\cosh x)^{3/2}\Phi(x,u)
+\]
+is an angular profile in the $l=1$, $m_l=0$, even-parity sector, with $\delta=e^{-X}/\sqrt2$, and
+\begin{equation}\label{eq:bridge}
+  \mathfrak p_3(\Xi_\Phi)=\frac{4\pi^4}{3}\,\langle\Phi,M_0\Phi\rangle_{L^2((0,\infty)\times(-1,1))}.
+\end{equation}
+Consequently, if $\langle\Phi,M_0(\alpha)\Phi\rangle<0$ for some such $\Phi$, the $3+1$ form $F_0$ at mass ratio $\alpha$ is unbounded below in the sector $l=1$, $m_l=0$, even parity.
+\end{theorem}
+
+\begin{corollary}[Computer-assisted]\label{cor:cap}
+At $\alpha=\CERTALPHA$ there is an explicit $\Phi$ (Section~\ref{sec:cap}) with $\langle\Phi,M_0\Phi\rangle\le-\CERTETA<0$. Hence the Moser--Seiringer energy form of the $3+1$ fermionic system with point interactions at infinite scattering length is unbounded below at $M/m=\CERTALPHA<\alpha_c(2;1)$, although all its $2+1$ subsystems are stable \cite{CDFMT2012}.
+
+More generally, finitely many certified $\alpha$-windows (Section~\ref{sec:cap}) give, for every $\alpha\in[\CERTLO,\alpha_c(2;1)]$, an explicit $\Phi_\alpha$ with $\langle\Phi_\alpha,M_0(\alpha)\Phi_\alpha\rangle<0$; the last window ends at the double-precision number nearest to $13.607$, which exceeds $\alpha_c(2;1)$. In each window $\alpha$ enters the kernel as a ball, and the diagonal term is taken at the left endpoint, since it is pointwise decreasing in $\alpha$. Hence the Moser--Seiringer energy form of the $3+1$ system is unbounded below for every mass ratio $M/m\in[\CERTLO,13.607)$; for $M/m>\alpha_c(2;1)$ this was known from the $2+1$ subsystem \cite{CDFMT2012}. The left endpoint $\CERTLO$ lies within $0.006$ of the numerically predicted onset $13.384$ \cite{CMP2010}.
+\end{corollary}
+
+% ===========================================================================
+\section{Proofs}\label{sec:proofs}
+
+\begin{lemma}\label{lem:dom}
+Let $\xi$ be admissible, with $\operatorname{supp}\hat\xi\subset\{r_0\le|p|\le r_1\}$, $r_0>0$, and $|\hat\xi|\le C_0$. Then:
+\begin{enumerate}
+\item[(a)] $u:=G_0\xi\in L^2(\R^{3N})$;
+\item[(b)] for every $\nu>0$, $u=w_\nu+G_\nu\xi$ with $w_\nu:=(G_0-G_\nu)\xi\in H^1_{\rm as}$, and $\xi\in H^{1/2}_{\rm as}$; hence $u\in D(F_0)$;
+\item[(c)] $F_0(u)=N\,\mathcal P_N(\xi)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) A typical term of $\hat u$ is $\hat\xi(p)/h(p,q_N)$. On its support, Lemma~\ref{lem:coercive} gives $h\ge(1+\alpha)^{-1}(r_0^2+q_N^2)$. Hence $\int|\hat\xi|^2h^{-2}\le C_0^2|\operatorname{supp}\hat\xi|(1+\alpha)^2\int_{\R^3}(r_0^2+q^2)^{-2}\dd q<\infty$.
+
+(b) $\xi\in H^{1/2}$ because $\hat\xi$ is bounded with compact support. Next, $\hat w_\nu=\nu\,\Sigma\hat\xi/(h(h+\nu))$, and on the support of each term $h\ge(1+\alpha)^{-1}|q|^2\ge c_1(1+|q|^2)$ with $c_1=\min(\frac12,r_0^2/2)/(1+\alpha)$. So $(1+|q|^2)|\hat w_\nu|^2\le C(1+|q|^2)^{-3}|\Sigma\hat\xi|^2$, which is integrable as in (a).
+
+(c) By Lemma~\ref{lem:nu}, $F_0(u)=\langle w_\nu,(h+\nu)w_\nu\rangle-\nu\|u\|^2+N(\Tdiag^\nu+\Toff^\nu)(\xi)$ for every $\nu>0$. As $\nu\downarrow0$:
+\begin{itemize}
+\item $\langle w_\nu,(h+\nu)w_\nu\rangle=\nu^2\int|\Sigma\hat\xi|^2h^{-2}(h+\nu)^{-1}\le\nu\|u\|^2\to0$, and $\nu\|u\|^2\to0$;
+\item $L_\nu\downarrow L_0$, so $\Tdiag^\nu\to\Tdiag^0$ by dominated convergence ($L_\nu\le L_1$ for $\nu\le1$);
+\item in $\Toff^\nu$ the integrand is supported where $|(s,\vec q)|,|(t,\vec q)|\ge r_0$, so $0<G_\nu\le G_0\le(1+\alpha)r_0^{-2}$ there, and it has compact support; dominated convergence gives $\Toff^\nu\to\Toff^0$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:abstract}]
+By Lemma~\ref{lem:dom}, $u=G_0\xi\in D(F_0)$ and $F_0(u)=N\mathcal P_N(\xi)<0$. By Remark~\ref{rem:scaling}, $F_0(U_\lambda u)/\|U_\lambda u\|^2=\lambda^2F_0(u)/\|u\|^2\to-\infty$ as $\lambda\to\infty$. Rotations and parity act on $q$ and commute with $h$, with the symmetrisation \eqref{eq:pot} and with $U_\lambda$. Hence the symmetry type of $\hat\xi$ passes to $U_\lambda G_0\xi$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:angular}]
+If $\operatorname{supp}w\subset[-T,T]$, then $\hat\xi_L$ is supported in $\{e^{-LT}\le|p|\le e^{LT}\}$ and bounded, so it is admissible. Write $p=r\omega$ with $\omega\in S^{d-1}$.
+
+\emph{Diagonal term.} Since $L_0$ is homogeneous of degree one, $\Tdiag^0(\xi_L)=2\pi^2\int_{S^{d-1}}|\Xi|^2\ell\dd\sigma\int_0^\infty r^{-(d+1)}\,r\,r^{d-1}w_L(\ln r)^2\dd r$. The radial integral is $\|w_L\|^2$, so this term is exactly the first term of \eqref{eq:pN} times $\|w_L\|^2$.
+
+\emph{Off-diagonal term.} Write $Q=(s,t,\vec q)=r\theta$ with $\theta\in S^{3N-1}$, so $|(s,\vec q)|=ra$, $|(t,\vec q)|=rb$ and $h(Q)=r^2h(\theta)$. The integrand of $\Toff^0(\xi_L)$ is bounded with compact support, so by Fubini
+\[
+\Toff^0(\xi_L)=(N-1)\int_{S^{3N-1}}\frac{\overline{\Xi}\,\Xi}{(ab)^{(d+1)/2}h(\theta)}\,C_L\big(\ln(b/a)\big)\dd\sigma(\theta),\qquad C_L(\tau):=\int_\R w_L(t)w_L(t+\tau)\dd t .
+\]
+The power of $r$ is $r^{-(d+1)}r^{-2}r^{3N-1}=r^{-1}$, and the substitution $t=\ln r+\ln a$ turns the radial integral into $C_L(\ln(b/a))$.
+
+\emph{Bounds on the support.} Suppose $(s,\vec q)\in\cC_\delta$ and $(t,\vec q)\in\cC_\delta$. Since $N\ge3$, $\vec q$ has a component $q_1$, and $|q_1|\ge\delta\max(|s|,|t|)$. Hence $1=|\theta|^2\le(2\delta^{-2}+1)|\vec q|^2$, so $a,b\ge\delta_1:=(2\delta^{-2}+1)^{-1/2}$. Also $h(\theta)\ge(1+\alpha)^{-1}$ by Lemma~\ref{lem:coercive}. So the integrand is bounded by $\|\Xi\|_\infty^2\delta_1^{-(d+1)}(1+\alpha)$, which is integrable on the compact sphere. In particular $\mathfrak p_N(\Xi)$ is finite.
+
+\emph{Limit.} $C_L(\tau)=L\,C_1(\tau/L)$, $\|w_L\|^2=L\,C_1(0)$ and $|\ln(b/a)|\le\ln(1/\delta_1)$. Hence $C_L(\ln(b/a))/\|w_L\|^2\to1$ uniformly on the support, and dominated convergence gives the claim. The last statement follows from Theorem~\ref{thm:abstract}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:31}]
+\emph{Admissibility.} On $\operatorname{supp}\Xi_\Phi$ we have $|x|\le X$, and $k_1=\rho(1+e^{2x})^{-1/2}$, $k_2=\rho e^x(1+e^{2x})^{-1/2}$, so $k_1,k_2\ge\rho e^{-X}/\sqrt2$. Antisymmetry holds because exchanging $k_1$ and $k_2$ maps $\no_{12}\mapsto-\no_{12}$ and $x\mapsto-x$, while $\Phi$ is even. The symmetry type is that of the $m_l=0$ term in \cite[eq.~(10)]{CMP2010} ($Y_1^0\propto\ez\cdot\no_{12}$), which has even parity.
+
+\emph{Measure.} Let $R\in SO(3)$ be the frame $(\hat k_1,\mathbf e_{2\perp},\mathbf e_{12})$, with $\mathbf e_{2\perp}=(\hat k_2-u\hat k_1)/\sqrt{1-u^2}$ and $\mathbf e_{12}=\hat k_1\wedge\mathbf e_{2\perp}=\no_{12}$. Then
+\begin{equation}\label{eq:measure}
+\dd^3k_1\dd^3k_2=\frac{\rho^5}{8\cosh^3x}\dd\rho\dd x\dd u\dd R,\qquad\int\dd R=8\pi^2,\qquad\int(\ez\cdot\no_{12})^2\dd R=\frac{8\pi^2}{3}.
+\end{equation}
+To see this, write $\dd^3k_1\dd^3k_2=k_1^2k_2^2\dd k_1\dd k_2\dd\Omega_1\dd u\dd\varphi_2$, where $\dd\Omega_1\dd\varphi_2$ is the Haar measure of the frame. Put $k_1=\rho\cos\vartheta$, $k_2=\rho\sin\vartheta$ with $\tan\vartheta=e^x$. Then $\dd\vartheta=\dd x/(2\cosh x)$ and $k_1^2k_2^2=\rho^4/(4\cosh^2x)$. Under Haar measure, $\no_{12}$ is uniformly distributed on $S^2$.
+
+\emph{Using Proposition~\ref{prop:angular}.} Rather than computing $\mathfrak p_3$ on the sphere directly, we compute $\mathcal P_3(\xi_L)$ in the coordinates above and let $L\to\infty$. Let $\hat\xi_L=\Xi_\Phi\,\rho^{-7/2}w_L(\ln\rho)$; note $(d+1)/2=7/2$.
+
+\emph{Diagonal.} The diagonal coefficient is $\ell(k_1,k_2)=\rho\,d(x,u)$, because $k_1\cdot k_2=\rho^2u/(2\cosh x)$ and $\frac{m(m+2)}{(m+1)^2}=\frac{1+2\alpha}{(1+\alpha)^2}$, $\frac{2m}{(m+1)^2}=\frac{2\alpha}{(1+\alpha)^2}$ for $m=\mu_0=1/\alpha$. By \eqref{eq:measure},
+\[
+\Tdiag^0(\xi_L)=2\pi^2\cdot\frac{8\pi^2}{3}\cdot\frac18\,\|w_L\|^2\int_\R\!\dd x\!\int\!\dd u\,d|\Phi|^2=\frac{4\pi^4}{3}\|w_L\|^2\int_0^\infty\!\!\int d|\Phi|^2 .
+\]
+
+\emph{Off-diagonal.} By antisymmetry, $\Toff^0(\xi)=2\int\overline{\hat\xi(k_1,k_2)}\hat\xi(k_1,k_3)G_0\dd^9k$. Fix $(k_1,k_2)$ and parametrise
+\[
+k_3=k_1\lambda'\big(u'\hat k_1+\sqrt{1-u'^2}(\cos\varphi\,\mathbf e_{2\perp}+\sin\varphi\,\mathbf e_{12})\big),\qquad \lambda'=e^{x'} .
+\]
+Then $\dd^3k_3=k_1^3\lambda'^3\dd x'\dd u'\dd\varphi$, $\hat k_2\cdot\hat k_3=\mathcal D$ and $h=k_1^2(1+\lambda^2+\lambda'^2+c(\lambda u+\lambda'u'+\lambda\lambda'\mathcal D))$. Moreover $\no_{13}=\cos\varphi\,\mathbf e_{12}-\sin\varphi\,\mathbf e_{2\perp}$, and
+\[
+(\cosh x')^{3/2}|(k_1,k_3)|^{-7/2}=2^{-3/2}k_1^{-7/2}\lambda'^{-3/2}(1+\lambda'^2)^{-1/4}.
+\]
+The denominator is even in $\varphi$, so the $\sin\varphi$ term integrates to zero. Using $\rho^{-5/2}(\cosh x)^{3/2}=2^{-3/2}k_1^{-5/2}\lambda^{-3/2}(1+\lambda^2)^{1/4}$, we obtain
+\[
+\frac{1}{2\pi^2}\int\frac{\hat\xi_L(k_1,k_3)}{h}\dd^3k_3=(\ez\cdot\no_{12})\rho^{-5/2}(\cosh x)^{3/2}\int_\R\!\dd x'\!\int\!\dd u'\,K_+(x,u;x',u')\Phi(x',u')\,w_L(\ln\rho+\ln\gamma),
+\]
+with $\gamma=((1+\lambda'^2)/(1+\lambda^2))^{1/2}$. Multiply by $2\cdot2\pi^2\,\overline{\hat\xi_L(k_1,k_2)}$ and integrate using \eqref{eq:measure}. The factors combine to $(\ez\cdot\no_{12})^2/(8\rho)$, and
+\[
+\Toff^0(\xi_L)=\frac{4\pi^4}{3}\int_\R\!\dd x\!\int\!\dd u\int_\R\!\dd x'\!\int\!\dd u'\,\Phi(x,u)K_+(x,u;x',u')\Phi(x',u')\,C_L(\ln\gamma).
+\]
+On the support, $|\ln\gamma|\le X$. Moreover $K_+$ is bounded there, because the denominator in $K_+$ equals $h/k_1^2\ge(1+\lambda^2+\lambda'^2)/(1+\alpha)$ by Lemma~\ref{lem:coercive}. As in the proof of Proposition~\ref{prop:angular}, $C_L(\ln\gamma)/\|w_L\|^2\to1$ uniformly. Folding $x,x'\in\R$ onto $(0,\infty)$, using that $\Phi$ is even, produces $\cK$. Therefore
+\[
+\lim_{L\to\infty}\frac{\mathcal P_3(\xi_L)}{\|w_L\|^2}=\frac{4\pi^4}{3}\Big(\int_0^\infty\!\!\int d|\Phi|^2+\iint\Phi\,\cK\,\Phi\Big)=\frac{4\pi^4}{3}\langle\Phi,M_0\Phi\rangle .
+\]
+By Proposition~\ref{prop:angular} the left side equals $\mathfrak p_3(\Xi_\Phi)$, which proves \eqref{eq:bridge}. The consequence follows from Proposition~\ref{prop:angular}.
+\end{proof}
+
+\begin{remark}
+The off-diagonal computation re-derives the kernel \cite[eq.~(15)]{CMP2010} at $S=0$ from the form of \cite{MoserSeiringer2017}. We also checked numerically that the integral term of \cite[eq.~(9)]{CMP2010}, evaluated by direct three-dimensional quadrature, agrees with the reduced kernel. The relative error is about $10^{-4}$ at three test points with $\alpha=13.4$.
+\end{remark}
+
+% ===========================================================================
+\section{The computer-assisted step}\label{sec:cap}
+
+Corollary~\ref{cor:cap} requires one rigorous inequality $\langle\Phi,M_0(\alpha)\Phi\rangle\le-\eta<0$ at $\alpha=\CERTALPHA$, with $\eta=\CERTETA$.
+
+\subsection*{Trial function}
+We take
+\[
+\Phi(x,u)=\sum_{a=0}^{7}\sum_{b=0}^{11}C_{j,a,b}\,P_a\big(s_j(x)\big)\,P_b(t)\qquad\text{for }x\in[1.5j,1.5(j+1)),\ j=0,\dots,11,
+\]
+and $\Phi=0$ for $x\ge X=18$. Here $s_j$ maps the $j$-th panel affinely onto $[-1,1]$, $t=2\theta/\pi-1$ with $\theta=\arccos u$, and the $P_n$ are Legendre polynomials. The coefficients $C_{j,a,b}$ are exact binary64 numbers, hence rationals, stored in the ancillary files \texttt{trial\_*.npz}; each $\alpha$-window has its own trial function. $\Phi$ is bounded, compactly supported and in general discontinuous across panel edges. This is admissible: $M_0$ is a multiplication operator plus an integral operator with no derivatives, so $\langle\Phi,M_0\Phi\rangle=\int d\,\Phi^2+\iint\Phi\,\mathcal K\,\Phi$ for every bounded, compactly supported $\Phi$, and Theorem~\ref{thm:31} needs only boundedness and compact support. The coefficients come from a floating-point computation of the lowest eigenvector of $M_0$. That computation plays no role in the proof.
+
+\subsection*{Rigorous evaluation}
+The $\varphi$-integral in $K_+$ is done in closed form:
+\[
+\int_0^{2\pi}\frac{\cos\varphi\dd\varphi}{b_0+b_1\cos\varphi}=-\frac{2\pi b_1}{r(b_0+r)},\qquad r=\sqrt{b_0^2-b_1^2},
+\]
+with $b_0=1+\lambda^2+\lambda'^2+c(\lambda u+\lambda'u'+\lambda\lambda'uu')$ and $b_1=c\lambda\lambda'\sqrt{1-u^2}\sqrt{1-u'^2}$. By Lemma~\ref{lem:coercive}, $b_0-|b_1|\ge(1+\lambda^2+\lambda'^2)/(1+\alpha)$, so the integrand is real-analytic on the compact integration domain. Its smallest length scale is of order $(1+\alpha)^{-1}\approx0.07$.
+
+The two- and four-dimensional integrals in $\langle\Phi,M_0\Phi\rangle$ are enclosed with interval arithmetic \cite{Tucker2011,Johansson2017}. We use composite Gauss--Legendre rules on panels adapted to that scale, and bound the remainders through derivative estimates obtained by automatic differentiation in interval arithmetic. The certificate records $\alpha$, $X$, the basis, the coefficients $c_{jk}$, the enclosure of $\langle\Phi,M_0\Phi\rangle$, and the remainder bounds.
+
+\subsection*{Ancillary files}
+The code, the trial functions and the stored outputs are provided as ancillary files (bundle \texttt{four-body-efimov-code}; also archived at \ZENODODOI). The bundle's file \texttt{SHA256SUMS} lists the SHA-256 hash of every file; those of the key files are:
+{\footnotesize
+\begin{verbatim}
+80717abc09248e740aff4acedc07fe3a8188fdd5cade286aec79c40a767e0274  ia.py
+4cb669ee04b0527edf49bb20f5bb0443f7497a8f363be1a34ad98a6829315ef5  cert.py
+3bc24033c6c16839c7878c181af2273245c18be575ca6c98065072454694d4b2  run_term.py
+8044f21e32fc8c91fdab0477f642239ead0611574cda3a1013f93183618c0348  combine.py
+70f0c4577bebc51815c4016bb529bf761a0ff439a2ddcb5a0dee5dd44073b0b0  run_all_terms.sh
+b61844aa58ce2d641fa2fbf84709c97019935def7abeee8f127ffd9bdf7883f5  windows.txt
+6b7e2bda85a43a6af1bf36b1fc7a222da23c794389be828eeffb1e940364161d  final_combine.txt
+553d5e27c751b68cc974c89a61f89f9e346c077ec175b766bf18e5b2b874ae2a  CERTIFICATE.md
+ed9ccd8a1b9c1d4db2e4e1746f9f1a18e712c8cd9821f15aa06bf0baf7f6311a  CONSTRUCTION.md
+2f9064dfca30e90e29dc819ab4e1655c1851731b709f8cd4fa275b49ed9f5bf8  nystrom.py
+ad4589cc3346de365a9ed0e614ba2e931acbbbf3329aa0010360a79e8ea69fd4  trials/trial_13.389999999999999.npz
+b428439ac6ff921135a8851d5e2121a2a17cb94279f14b3706d019bca28d604c  trials/trial_13.39.npz
+67da032e961ebc30ce5f885ba472e5c5df36c4b7d0eef74a893ea6d674033741  trials/trial_13.393.npz
+2f4908d3cdd75323729314e9913a7fa1dc0b09f003cf00ef955e5cd4860357f4  trials/trial_13.397.npz
+cbb263a0503b3f33aa168cff3c56f5b519a9be86a23a55f088698f27d056c989  trials/trial_13.4.npz
+28c5229388477aaf5d2baa8d90c135213f96313e141e48677be2e839fc36274c  trials/trial_13.404.npz
+c4b3122dd1eaf4eb6524a18c1811a276007417fa373fb98f2b2074cdbcb30472  trials/trial_13.41.npz
+70a892f130f6c1bb6db806c07d55c09f8c9af9eb747b463f8c3b2e4ab3128782  trials/trial_13.42.npz
+884b693ba4c7c6374e5bf0c050de3b7273eaba6aede0d7523392ff4ed5a5d107  trials/trial_13.435.npz
+1e62de00f8af590eab3272eba42064cd5b1c5b137d9681404cd86381d350f4b0  trials/trial_13.46.npz
+d3c0516726b356362c8c31c6e268c9176152de495bd11a40550b6104678e4c72  trials/trial_13.5.npz
+965c9eefd2280e922ee084f58ec04468daa5aafeca86ae647bb73c9921b906c3  trials/trial_13.56.npz
+\end{verbatim}
+}
+\noindent Here \texttt{ia.py} implements the interval arithmetic, \texttt{cert.py} the kernel, the quadrature error bounds and the adaptive evaluation, \texttt{run\_term.py} is the driver (\texttt{run\_all\_terms.sh} runs every term), and \texttt{combine.py} adds the four terms exactly and prints the verdict from the stored results in \texttt{results/}. \texttt{CERTIFICATE.md} documents the statement, the lemmas, the method and the reproduction commands, \texttt{README.md} gives the commands with expected outputs and run times, and \texttt{final\_combine.txt} lists the certified upper bound on $\langle\Phi,M_0\Phi\rangle$ for the point $\alpha=\CERTALPHA$ and for each $\alpha$-window of \texttt{windows.txt}. The file \texttt{trials/trial\_}$\alpha_a$\texttt{.npz} is the trial function of the window with left endpoint $\alpha_a$. The window starting at $13.39$ uses \texttt{trial\_13.389999999999999.npz}: its left endpoint is the double-precision number just below $13.39$, so the decimal $13.39$ is covered, and its coefficients are those of \texttt{trial\_13.39.npz}. The floating-point checks (\texttt{nystrom.py} and others) are not part of the proof.
+
+\begin{remark}[Discretised eigenvalues are not certificates]
+A Nyström discretisation of $M_0$ does not give a variational upper bound. On coarse grids it produces spurious negative eigenvalues: with $60$ Gauss--Legendre nodes in $x$ on $[0,30]$, the apparent critical mass ratio moves from $13.384$ to about $13.15$. The certificate is therefore the exact quadratic form of an explicit trial function.
+\end{remark}
+
+% ===========================================================================
+\section{The hyperangular operator and the Efimov spectrum with a four-body hard core}\label{sec:efimov}
+
+In this section $N=3$. We construct the shifted hyperangular operator $A$ on $S^8$ for every $\alpha\le\alpha_c(2;1)$. We then show that, with a Dirichlet condition at four-body hyperradius $R=a$ as in Fermi, Ferretti and Teta \cite{FermiFerrettiTeta2023}, the Hamiltonian decomposes exactly into hyperradial channels. Combined with Theorem~\ref{thm:31} and the certificate of Section~\ref{sec:cap}, this gives the four-body Efimov spectrum. The method is the standard one: homogeneous (degree-zero) partitions of unity and IMS localisation, as in the Vugal'ter--Zhislin and Sobolev treatments of the Efimov effect \cite{VugalterZhislin1977,Sobolev1993,CFKS1987}. The $2+1$ inputs are those of \cite{CDFMT2012,BMO2018}. The observation that makes the construction short is that, in $\R^9$, all contact sets are linear subspaces. With cutoffs homogeneous of degree zero, every local model is therefore exactly flat, and the IMS error is $O(|X|^{-2})$, which is the size a hyperangular lower bound can absorb. Full details of the routine steps are in the supplementary note \texttt{CONSTRUCTION.md} (ancillary file).
+
+\subsection{Coordinates}
+Use mass-weighted coordinates $(\sqrt M x_1,\sqrt M x_2,\sqrt M x_3,\sqrt m x_0)$ and remove the centre of mass. The relative configuration space is $V=W\otimes\R^3\cong\R^9$, with $W\subset\R^4$ the orthogonal complement of $(\sqrt M,\sqrt M,\sqrt M,\sqrt m)$. The kinetic energy is $-\frac12\Delta_X$; below we drop the factor $\frac12$. Let $\hat n_i\in W$ be the unit vector with $\langle\hat n_i,X\rangle\propto x_i-x_0$, put $t_i(X)=\langle\hat n_i,X\rangle\in\R^3$, and set
+\[
+r_i=|t_i|,\qquad \Pi_i=\{t_i=0\},\qquad T_{ij}=\Pi_i\cap\Pi_j,\qquad T=\textstyle\bigcup_{i<j}T_{ij},\qquad R=|X| .
+\]
+Then $\langle\hat n_i,\hat n_j\rangle=c_\alpha:=\alpha/(1+\alpha)$ for $i\ne j$. The Gram matrix has eigenvalues $1+2c_\alpha$ and $1-c_\alpha$ (twice), and $\Pi_1\cap\Pi_2\cap\Pi_3=\{0\}$. Two elementary facts are used below. For $X\in\Pi_i$, $r_j(X)=\sin\gamma\cdot\operatorname{dist}(X,T_{ij})$ with $\cos\gamma=c_\alpha$. And $T_{ij}^\perp=\operatorname{span}(\hat n_i,\hat n_j)\otimes\R^3=:Y_{ij}\cong\R^6$ contains $\Pi_i^\perp$, so the internal coordinate $y_{ij}$ of the cluster $(i,j,0)$ satisfies $|y_{ij}|^2=|Q_{ij}X_\parallel|^2+r_i^2$ near $\Pi_i$. Here $X=X_\parallel+x_\perp\in\Pi_i\oplus\Pi_i^\perp$ and $Q_{ij}$ is the orthogonal projection onto $Y_{ij}$.
+
+\subsection{The minimal operator and the hyperangular core}
+\begin{definition}\label{def:core}
+$\mathcal D$ is the set of antisymmetric $\psi\in L^2(V)$, smooth off $\bigcup_i\Pi_i\cup\{0\}$, with compact support in $V\setminus\{0\}$ disjoint from $T$, such that near each $\Pi_i$
+\[
+\psi=\frac{\xi_i(X_\parallel)}{r_i}+w_i^{(0)}+r_iw_i^{(1)},\qquad \xi_i\in C_c^\infty(\Pi_i\setminus(T\cup\{0\})),\quad w_i^{(0)},w_i^{(1)}\ \text{smooth},\quad w_i^{(0)}|_{\Pi_i}=0 .
+\]
+This is the unitary Bethe--Peierls condition. Set $H\psi:=-\Delta\psi$, computed off the contact sets; then $H\psi\in L^2$. Let $\mathcal D_S$ be the set of $\Theta$ on $S^8$ such that $u(R)\Theta(X/R)\in\mathcal D$ for all $u\in C_c^\infty(0,\infty)$, and set $A_0\Theta:=(-\Delta_{S^8}+\frac{49}{4})\Theta$ off the contact sets.
+\end{definition}
+
+\begin{lemma}\label{lem:ground}
+$H$ is symmetric on $\mathcal D$. If $\psi\in\mathcal D$ is supported where only $\Pi_i$ is present, then $\langle\psi,H\psi\rangle=\int r_i^{-2}|\nabla(r_i\psi)|^2\dd X\ge0$. For $\Theta\in\mathcal D_S$ and $u\in C_c^\infty(0,\infty)$, $\psi=R^{-4}u\Theta$ satisfies
+\begin{equation}\label{eq:radial}
+\langle\psi,H\psi\rangle=\|\Theta\|^2\!\int|u'|^2\dd R+\Big(\langle\Theta,A_0\Theta\rangle-\tfrac14\|\Theta\|^2\Big)\!\int\frac{|u|^2}{R^2}\dd R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply Green's formula on $\{r_i>\varepsilon\}$. The boundary terms are $O(\varepsilon)$, because the constant term $w_i^{(0)}|_{\Pi_i}$ vanishes. For the ground-state formula, $1/r_i$ is harmonic off $\Pi_i$, and $-\Delta(f/r)=r^{-1}\big(-r^{2}\nabla\cdot(r^{-2}\nabla f)\big)$. The boundary term $\oint\bar f\partial_rf\dd\omega$ vanishes as $r\to0$ because $\partial_r(r\psi)|_{r=0}=w^{(0)}|_{\Pi}=0$. For \eqref{eq:radial}, $R^2=|X_\parallel|^2+r_i^2$ is smooth in $(X_\parallel,r_i^2)$, so multiplying by $u(R)$ preserves the class $\mathcal D$. The identity follows from $-\Delta(R^{-4}u\Theta)=R^{-4}(-u''\Theta+R^{-2}u(A_0-\frac14)\Theta)$.
+\end{proof}
+
+\subsection{The $2+1$ local model}
+On $Y=\R^2\otimes\R^3$ consider two planes $\pi_i=e_i\otimes\R^3$ with $\langle e_1,e_2\rangle=c_\alpha$, and let $\mathcal D_3$ be the analogue of $\mathcal D$ (charges in $C_c^\infty(\pi_i\setminus\{0\})$, antisymmetric under the fermion exchange). For a charge $\xi$ on $\pi_i$ put $G_i\xi=(-\Delta)^{-1}(4\pi\xi\,\delta_{\pi_i})$. Near $\pi_i$, $G_i\xi=\xi/r-B\xi+(\text{smooth})+r(\text{smooth})$ with $\widehat{B\xi}=|p|\hat\xi$. To see this, write $G_i\xi=g/r$ with $g=\int\hat\xi e^{ip\cdot X_\parallel}e^{-|p|r}\dd p$; then $g$ is smooth on $\pi_i\times[0,\infty)$ and splits into even and odd parts in $r$ \cite{Seeley1964,Whitney1943}.
+
+\begin{proposition}[All-channel charge inequality]\label{prop:charge}
+Let $\Lambda(\alpha):=\frac2\pi\big(\frac{1}{c\sqrt{1-c^2}}-\frac{\arcsin c}{c^2}\big)$ with $c=c_\alpha$. This is the constant of \cite{CDFMT2012}, $\frac2\pi(\mu_0+1)^2\big(\frac{1}{\sqrt{\mu_0(\mu_0+2)}}-\arcsin\frac{1}{\mu_0+1}\big)$ with $\mu_0=1/\alpha$. For $\varphi\in\mathcal D_3$ with charges $\xi_1,\xi_2$, set $w=\varphi-G_1\xi_1-G_2\xi_2$. Then
+\[
+\langle\varphi,H_3\varphi\rangle=\|\nabla w\|^2+\Phi_{\rm diag}+\Phi_{\rm exch},\qquad \Phi_{\rm exch}\ge-\Lambda(\alpha)\,\Phi_{\rm diag},
+\]
+where $\Phi_{\rm diag}=4\pi\sum_i\int|p||\hat\xi_i|^2\dd p$ and $\Phi_{\rm exch}=-4\pi\sum_{i\ne j}\operatorname{Re}\int_{\pi_i}\bar\xi_i\,(G_j\xi_j)|_{\pi_i}$. Moreover $\Lambda$ is strictly increasing in $\alpha$, and $\Lambda(\alpha)=1$ exactly at $\alpha=\alpha_c(2;1)=13.6069656979\ldots$.
+\end{proposition}
+\begin{proof}
+\emph{The identity.} Green's formula on $\{r_i>\varepsilon\}$ gives $\langle\varphi,H_3\varphi\rangle=\|\nabla w\|^2+4\pi\sum_i\int\bar\xi_i\,w|_{\pi_i}$. The Bethe--Peierls condition says $w|_{\pi_i}=B\xi_i-(G_j\xi_j)|_{\pi_i}$.
+
+\emph{Reduction to one charge.} Antisymmetry gives $\xi_2(s)=-\xi_1(-s)$. With $\xi:=\xi_1$,
+\[
+\Phi_{\rm exch}=\frac8\pi\iint\frac{\bar\xi(s)\xi(s')}{(|s|^2+|s'|^2+2c\,s\cdot s')^2}\dd s\dd s',\qquad \Phi_{\rm diag}=8\pi\langle\xi,B\xi\rangle .
+\]
+
+\emph{Mellin diagonalisation.} Expand $\xi(r\omega)=\sum_{\ell m}Y_{\ell m}(\omega)\frac1{2\pi}\int F_{\ell m}(k)r^{-1-ik}\dd k$. Both forms are then diagonal, with symbols
+\[
+D_\ell(k)=\frac{2|\Gamma(\frac{\ell+2+ik}2)|^2}{|\Gamma(\frac{\ell+1+ik}2)|^2}\ \ \text{for } B,\qquad
+E_\ell(k)=(-1)^\ell\frac\pi2\int_\R e^{-iku}H_\ell(u)\dd u\ \ \text{for the exchange kernel}.
+\]
+Here $H_\ell(u)=\int_{-1}^1P_\ell(y)(\cosh u-cy)^{-2}\dd y=\sum_n(n+1)c^na_{\ell n}\operatorname{sech}^{n+2}u$ and $a_{\ell n}=\int P_\ell(y)y^n\dd y\ge0$. Since $\operatorname{sech}$ is positive definite, so is every $\operatorname{sech}^{n+2}$. Hence $(-1)^\ell E_\ell(k)\ge0$, $|E_\ell(k)|\le|E_\ell(0)|$, and, because $a_{\ell+2,n}\le a_{\ell n}$, also $|E_{\ell+2}(0)|\le|E_\ell(0)|$.
+
+\emph{Diagonal monotonicity.} The product formula for $|\Gamma(x+iy)|^2$ gives $D_\ell(k)\ge D_\ell(0)$, and $D_\ell(0)$ increases in $\ell$.
+
+\emph{Conclusion.} Even channels are nonnegative. Odd channels satisfy $E_\ell(k)/(\pi^2D_\ell(k))\ge E_1(0)/(\pi^2D_1(0))$. With $\int_\R\frac{\dd u}{\cosh u-a}=\frac{2(\pi/2+\arcsin a)}{\sqrt{1-a^2}}$ one computes $E_1(0)=-\pi^2\big(\frac1{c\sqrt{1-c^2}}-\frac{\arcsin c}{c^2}\big)$, and $D_1(0)=\pi/2$, so the bound is $-\Lambda(\alpha)$.
+
+\emph{Monotonicity of $\Lambda$.} Write $\Lambda=\frac2\pi g/c^2$ with $g=c/\sqrt{1-c^2}-\arcsin c$. Then $(g/c^2)'>0$ is equivalent to $c^3(1-c^2)^{-3/2}>2g$, which holds because both sides vanish at $c=0$ and the derivative of the difference is $c^2(1-c^2)^{-3/2}+3c^4(1-c^2)^{-5/2}>0$.
+\end{proof}
+
+\begin{lemma}[$2+1$ positivity with a Hardy remainder]\label{lem:hardy3}
+For $\alpha\le\alpha_c(2;1)$ and $\varphi\in\mathcal D_3$,
+\[
+\langle\varphi,H_3\varphi\rangle\ge\sigma_3(\alpha)\int_{\R^6}\frac{|\varphi|^2}{|y|^2}\dd y,\qquad \sigma_3(\alpha):=\frac{4(1-\Lambda(\alpha))}{17-\Lambda(\alpha)} .
+\]
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{prop:charge}, $\langle\varphi,H_3\varphi\rangle\ge\|\nabla w\|^2+(1-\Lambda)\Phi_{\rm diag}$. Hardy's inequality in $\R^6$ gives $\int|w|^2/|y|^2\le\frac14\|\nabla w\|^2$. Since $|y|\ge|y_\parallel|$, the three-dimensional Hardy inequality in the plane variable gives
+\[
+\int\frac{|G_i\xi_i|^2}{|y|^2}\le4\|\nabla_\parallel G_i\xi_i\|^2=8\pi\int|p||\hat\xi_i|^2,
+\]
+using $\int_{\R^3}(a^2+q^2)^{-2}\dd q=\pi^2/a$. Combining with $|a+b|^2\le(1+t)|a|^2+(1+t^{-1})|b|^2$ and $t=16/(1-\Lambda)$ proves the claim.
+\end{proof}
+
+For example, $\sigma_3(13.5)\ge1.39\cdot10^{-3}$. The optimal constant, the square of the smallest $\ell=1$ scaling exponent, is $0.0205$.
+
+\subsection{Construction of $A$}
+\begin{theorem}\label{thm:A}
+Let $0<\alpha\le\alpha_c(2;1)$. There is a constant $C(\alpha)$, continuous in $\alpha$, such that $\langle\Theta,A_0\Theta\rangle\ge-C(\alpha)\|\Theta\|^2$ on $\mathcal D_S$. Let $A$ be the Friedrichs extension of $A_0$ in $L^2_{\rm as}(S^8)$, with closed form $\mathfrak a$. Then:
+\begin{enumerate}
+\item $A$ is self-adjoint, $A\ge-C(\alpha)$, and $A$ commutes with rotations and parity; it reduces to each sector $A_{L,\pm}$.
+\item $\sigma_{\rm ess}(A)\subset[0,\infty)$.
+\item If $\alpha<\alpha_c(2;1)$, $A$ has compact resolvent. Moreover $\mathfrak a[\Theta]\ge\sigma_3(\alpha)\delta^{-2}\|\Theta\|^2$ whenever $\Theta$ is supported within angular distance $\delta$ of $T\cap S^8$.
+\end{enumerate}
+The form domain of $A$ is the closure of functions vanishing near the triple sets. In the $2+1$ language this is the highest (Friedrichs-type) extension, with regular behaviour $\rho^{-2+s}$ at triple coincidences and no three-body parameter \cite{CFT2015,BMO2018}.
+\end{theorem}
+\begin{proof}
+\emph{Partition.} Choose $0<\varepsilon\ll\delta\ll1$ and nonnegative smooth functions, each a function of the quadratic invariants $|y_{ij}|^2/R^2$ and $r_i^2/R^2$:
+\begin{itemize}
+\item $\theta_{ij}$, supported in $\{|y_{ij}|<2\delta R\}$;
+\item $\theta_i$, supported in $\{r_i<2\varepsilon R,\ |y_{ij}|,|y_{ik}|>\delta R/2\}$;
+\item $\theta_0$, supported in $\{r_i>\varepsilon R/2\ \forall i\}$.
+\end{itemize}
+Set $\eta_a=\theta_a/(\sum_b\theta_b^2)^{1/2}$. By the two geometric facts above, near each $\Pi_i$ every $\eta_a$ is either identically zero or a smooth function of $(X_\parallel,r_i^2)$. Hence $\eta_a\mathcal D\subset\mathcal D$.
+
+\emph{IMS identity.} The IMS identity $\langle\psi,H\psi\rangle=\sum_a\langle\eta_a\psi,H\eta_a\psi\rangle-\int\sum_a|\nabla\eta_a|^2|\psi|^2$ holds on $\mathcal D$. The cross terms are $O(r_i^{-2})$, hence integrable, because $\partial_{x_\perp}\eta_a=O(r_i)$. Moreover $\sum_a|\nabla\eta_a|^2\le C(\alpha)R^{-2}$.
+
+\emph{Local bounds.}
+\begin{itemize}
+\item The $\eta_0$ piece is a Dirichlet integral, hence $\ge0$.
+\item The $\eta_i$ pieces are $\ge0$ by Lemma~\ref{lem:ground}.
+\item For the $\eta_{ij}$ piece, which is antisymmetric under $i\leftrightarrow j$, write $X=(y,z)\in Y_{ij}\oplus T_{ij}$ and $-\Delta=-\Delta_y-\Delta_z$. The support avoids $\Pi_k$, and each slice $\eta_{ij}\psi(\cdot,z)$ lies in $\mathcal D_3$. So Lemma~\ref{lem:hardy3} gives $\langle\eta_{ij}\psi,H\eta_{ij}\psi\rangle\ge\sigma_3\int|\eta_{ij}\psi|^2/|y_{ij}|^2\ge0$.
+\end{itemize}
+Thus $\langle\psi,H\psi\rangle\ge-C\int|\psi|^2R^{-2}$ on $\mathcal D$. Taking $\psi=R^{-4}u\Theta$ in \eqref{eq:radial}, with $\int|u'|^2/\int|u|^2R^{-2}\to\frac14$, gives the lower bound on $A_0$. Symmetry is preserved because the partition is covariant under permutations and invariant under rotations.
+
+\emph{Essential spectrum.} Fix $\delta$ and suppose $\lambda_0<0$ lies in $\sigma_{\rm ess}(A)$, with Weyl sequence $\Theta_n\rightharpoonup0$. Localise with $\eta_T^2+\eta_R^2=1$, where $\eta_T$ is supported near $T$. Then:
+\begin{itemize}
+\item the piece near $T$ is nonnegative, by the argument above transferred through \eqref{eq:radial};
+\item the remaining pieces are supported in $\{d>\delta/2\}$, and $\Theta\mapsto\mathbf 1_{d>\delta/2}\Theta$ is compact from the form domain to $L^2$.
+\end{itemize}
+The compactness comes from the shell transfer $\psi=R^{-4}u\Theta$, Rellich away from the contact sets, and, near $\Pi_i$, the weighted ray estimate
+\[
+\int_{r_i<\varepsilon'}|\eta_i\psi|^2\le4\varepsilon\varepsilon'\int r_i^{-2}|\nabla(r_i\eta_i\psi)|^2 .
+\]
+This forces $\liminf \mathfrak a[\Theta_n]\ge0$, a contradiction. Item 3 follows in the same way, using $|y_{ij}|\le\delta R$ near $T$ and the Hardy remainder of Lemma~\ref{lem:hardy3}.
+\end{proof}
+
+\subsection{The bridge to Theorem~\ref{thm:31}}
+\begin{proposition}\label{prop:bridgeA}
+Let $\alpha\le\alpha_c(2;1)$. If $F_0(u)<0$ for some $u\in D(F_0)$ in the sector $(L,\pm)$, then $\inf\sigma(A_{L,\pm})<0$. In particular, at $\alpha=\CERTALPHA$, Corollary~\ref{cor:cap} gives $\inf\sigma(A_{1,+})=:-S_0^2<0$. Moreover, for all $u\in D(F_0)$, $F_0(u)\ge-\lambda_\alpha C(\alpha)\int|u|^2|X|^{-2}$, where $\lambda_\alpha>0$ is the constant relating the two normalisations.
+\end{proposition}
+\begin{proof}
+\emph{Step 1.} If $A\ge0$, then $\langle\psi,H\psi\rangle\ge0$ on $\mathcal D$. To see this, apply \eqref{eq:radial} slice by slice and use the vector-valued Hardy inequality $\int\|u'\|^2\ge\frac14\int R^{-2}\|u\|^2$.
+
+\emph{Step 2.} For $\psi\in\mathcal D$, Green's formula as in Proposition~\ref{prop:charge}, with $G_\nu$ in place of $G_0$, shows that $\langle\psi,H\psi\rangle$ has the structure of \eqref{eq:F}. After the linear change to the coordinates of Section~\ref{sec:model}, $F_0(\psi)=\lambda_\alpha\langle\psi,H\psi\rangle$ with $\lambda_\alpha>0$.
+
+\emph{Step 3.} $\mathcal D$ is dense in $D(F_0)$ for the topology in which $F_0$ is continuous:
+\begin{itemize}
+\item $(w,\xi)\mapsto F_0(w+G_\nu\xi)$ is continuous on $H^1\times H^{1/2}$. This uses $|\Toff^\nu|\le C\Tdiag^\nu$, which follows from Lemma~\ref{lem:coercive} and the Schur test for the kernel $|s|^{-1/2}(s^2+t^2)^{-1}|t|^{-1/2}$.
+\item Smooth $w$ vanishing near $\bigcup\Pi_i\cup\{0\}$, and smooth charges vanishing near $T\cup\{0\}$, are dense, because these sets have zero capacity \cite{AdamsHedberg1996}.
+\item Subtracting $\sum_ic_i(X_\parallel)\zeta(r_i/\varepsilon)$, where $c_i$ is the constant term at $\Pi_i$, enforces the Bethe--Peierls condition. This costs $O(\varepsilon^{1/2})$ in $H^1$.
+\item Cutting off near $T$, near $0$ and at infinity costs $o(1)$ in $H^1$, since the potentials are bounded there.
+\end{itemize}
+To stay in the sector $(L,\pm)$, apply the continuous $O(3)$ sector projection to the approximating $w$ and $\xi$. It commutes with the rotation-invariant cutoffs and preserves supports that avoid the invariant sets $\Pi_i$, $T$ and $\{0\}$. Hence $F_0(u)=\lim F_0(\psi_n)=\lambda_\alpha\lim\langle\psi_n,H\psi_n\rangle$ with $\psi_n\in\mathcal D$ in the same sector, which contradicts Step 1 if $A\ge0$. The last claim follows from Theorem~\ref{thm:A} in the same way, with Hardy's inequality controlling $\int|\psi_n-u|^2|X|^{-2}$.
+\end{proof}
+
+\begin{remark}[Normalisation in Step~2]
+Write $\lambda_\alpha$ for the normalisation constant, as distinct from the cosine $c_\alpha=\alpha/(1+\alpha)$. Step~2 holds with a single constant, by the following argument.
+\begin{enumerate}
+\item Choose the Moser--Seiringer charge so that $G_\nu\xi^{\rm MS}=\sum_iG^\nu_i\xi_i$ as functions. Both are the same single-layer resolvent, up to a fixed positive factor and the permutation signs. The regular parts $w_\nu$ then coincide.
+\item Both forms equal $\langle w_\nu,(h+\nu)w_\nu\rangle-\nu\|\psi\|^2+Q_\nu(\xi)$. Both are independent of $\nu$: the Moser--Seiringer form by Lemma~\ref{lem:nu}, ours because it is $\langle\psi,H\psi\rangle$.
+\item Hence $K(\xi):=Q^{\rm MS}_\nu(\xi)-Q_\nu(\xi)$ does not depend on $\nu$.
+\item As $\nu\to\infty$ the exchange terms vanish by dominated convergence, while both diagonal terms are multiples of $\int\sqrt{E(p)+\nu}\,|\hat\xi|^2$ with the same $E$. So the multiples agree and $K=0$.
+\item $\alpha_{\rm MS}=0$ is exactly the unitary Bethe--Peierls condition of Definition~\ref{def:core}.
+\end{enumerate}
+The constant is $\lambda_\alpha=J\mu_{\rm red}$, with $J=\mu_{\rm red}^{-9/2}[(1-c_\alpha)^2(1+2c_\alpha)]^{3/2}$ the Jacobian of $X\mapsto(x_i-x_0)_i$ and $\mu_{\rm red}=1/(1+\alpha)$ in units $M=1$. Proposition~\ref{prop:charge}, which reproduces $\alpha_c(2;1)$ and the $\ell=3$ threshold $75.9945$, gives an independent check of the relative normalisation.
+\end{remark}
+
+\subsection{The Efimov spectrum with a four-body hard core}
+For $a>0$ let $H_a$ be the Friedrichs extension of $H$ on $\{\psi\in\mathcal D:\operatorname{supp}\psi\subset\{R>a\}\}$ in a fixed sector $(L,\pm)$. This is the four-body analogue of the three-body hard core of \cite{FermiFerrettiTeta2023}.
+
+\begin{theorem}\label{thm:B}
+Let $0<\alpha<\alpha_c(2;1)$. Then $H_a$ is unitarily equivalent to
+\[
+\int^\oplus_{\sigma(A_{L,\pm})}h_\nu\dd E(\nu),\qquad h_\nu=-\frac{\dd^2}{\dd R^2}+\frac{\nu-\frac14}{R^2}\ \ \text{on } L^2(a,\infty),\ u(a)=0 .
+\]
+Consequently $H_a$ is self-adjoint, $\sigma_{\rm ess}(H_a)=[0,\infty)$, and
+\[
+\sigma(H_a)\cap(-\infty,0)=\bigcup_{-S_j^2\in\sigma(A_{L,\pm})\cap(-\infty,0)}\Big\{-\frac{t_n(S_j)^2}{a^2}:\ K_{iS_j}(t_n(S_j))=0,\ n\ge1\Big\},
+\]
+with multiplicities. Here the $-S_j^2$ are the finitely many negative eigenvalues of $A_{L,\pm}$, counted with multiplicity. In particular $H_a\ge-S_0^2/a^2$, where $-S_0^2=\inf\sigma(A_{L,\pm})$.
+
+If $\inf\sigma(A_{L,\pm})=-S_0^2<0$, then $H_a$ has infinitely many negative eigenvalues accumulating at $0$, with
+\[
+\#\{E\in\sigma(H_a):E<-\epsilon\}\sim\sum_j\frac{S_j}{2\pi}\ln\frac{1}{a^2\epsilon}\qquad(\epsilon\downarrow0).
+\]
+If in addition $-S_0^2$ is the only negative eigenvalue and it is simple, the eigenvalues are $E_n=-t_n(S_0)^2/a^2$. They satisfy
+\[
+E_n=-\frac{4}{a^2}\,e^{2(\vartheta_0-n\pi)/S_0}\,(1+o(1)),\qquad \frac{E_{n+1}}{E_n}\to e^{-2\pi/S_0},
+\]
+with $\vartheta_0=\arg\Gamma(1+iS_0)$, and eigenfunctions $R^{-4}\sqrt R\,K_{iS_0}(t_nR/a)\,\Theta_0(X/R)$.
+\end{theorem}
+\begin{proof}
+\emph{The decomposition.} The closure of $\langle\psi,H\psi\rangle$ is
+\[
+t[u]=\int_a^\infty\Big(\|u'\|^2+R^{-2}\big(\mathfrak a[u]-\tfrac14\|u\|^2\big)\Big)\dd R,\qquad u(R)=R^4\psi(R\,\cdot\,).
+\]
+Each slice lies in $\mathcal D_S$, and \eqref{eq:radial} holds slice by slice. The algebraic tensor product $C_c^\infty(a,\infty)\otimes\mathcal D_S$ is a form core: approximate by spectral truncations of $A$, then use density of the algebraic tensor product in $H^1_0((a,\infty);\operatorname{Ran}E_A((-\infty,n]))$, then density of $\mathcal D_S$ in the form domain of $A$. The spectral representation of $A$ then gives the direct integral.
+
+\emph{Negative spectrum.} For $\nu\ge0$, $h_\nu\ge0$ by Hardy's inequality. For $\nu=-S^2$, $h_\nu$ has absolutely continuous spectrum $[0,\infty)$ and eigenvalues $-t_n(S)^2/a^2$ \cite[Thm.~2.4]{FermiFerrettiTeta2023}. These accumulate only at $0$, and $t_1(S)<S$. By Theorem~\ref{thm:A}(3), $A$ has compact resolvent, so it has only finitely many negative eigenvalues. The counting law and the asymptotics follow from $t_n(S)=2e^{(\vartheta-n\pi)/S}(1+o(1))$ \cite{FermiFerrettiTeta2023}.
+\end{proof}
+
+\begin{corollary}[Four-body Efimov effect, computer-assisted]\label{cor:efimov}
+At $\alpha=\CERTALPHA$, the $3+1$ fermionic system at unitarity with a four-body hard core of radius $a$ has, in the sector $L=1$, even parity, infinitely many bound states, accumulating at $0$ with the logarithmic counting law of Theorem~\ref{thm:B}. All its $2+1$ subsystems are stable. The geometric ratio $E_{n+1}/E_n\to e^{-2\pi/S_0}$ holds provided $A_{1,+}$ has a single simple negative eigenvalue.
+\end{corollary}
+\begin{proof}
+Combine Corollary~\ref{cor:cap}, Proposition~\ref{prop:bridgeA} and Theorem~\ref{thm:B}.
+\end{proof}
+
+\begin{remark}[What is not claimed]
+The value of $S_0$, its identification with Castin's exponent $s_0$, and the uniqueness of the negative eigenvalue of $A_{1,+}$ are not proved here. They require two-sided spectral information (brackets for $S_0$ and a lower bound on the second eigenvalue). In the window $8.62<\alpha<\alpha_c(2;1)$ the regular choice at triple coincidences is a choice, not forced. Three-body parameters break scale invariance, and the purely irregular choice is a different scale-invariant model, which we do not treat.
+\end{remark}
+
+% ===========================================================================
+\section{Discussion and outlook}\label{sec:discussion}
+
+\subsection*{What is and is not proved}
+Theorem~\ref{thm:31} reduces instability of the $3+1$ model to the sign of one explicit quantity. Corollary~\ref{cor:cap} establishes that sign for every $\alpha\in[\CERTLO,\alpha_c(2;1)]$, by certified $\alpha$-windows; hence the Moser--Seiringer energy form is unbounded below for $M/m\in[\CERTLO,13.607)$, within $0.006$ of the numerically predicted onset $13.384$. Reaching the onset itself would need further windows with smaller margins. We expect instability exactly on $(\alpha_c(3;1),\alpha_c(2;1))$ (and beyond). The converse, stability for $\alpha<\alpha_c(3;1)$, would require $M_0\ge0$ on the whole sector and remains open.
+
+The result concerns the canonical form $F_0$. Other unitary forms, with three-body boundary conditions, exist for small $\mu_0$ \cite{CFT2015,BMO2018}. For $\alpha<\alpha_c(2;1)$ they differ from $F_0$ only through the behaviour at three-body coincidences, while the trial states of Theorem~\ref{thm:31} live in a cone avoiding them. Showing that \emph{every} self-adjoint realisation is unbounded below would require correcting the trial states so that they satisfy the boundary condition exactly. We leave this open.
+
+\subsection*{Towards the four-body Efimov effect}
+Unboundedness from below is the fall to the centre caused by an imaginary four-body scaling exponent $s=iS_0$. The natural rigorous model of the Efimov spectrum removes small hyperradii, following Fermi, Ferretti and Teta \cite{FermiFerrettiTeta2023}: impose a Dirichlet condition at four-body hyperradius $R=a$. The unitary model is scale invariant, so the Hamiltonian should decompose into hyperangular channels \cite{WernerCastin2006}. The Efimov channel would then contribute exactly the eigenvalues $-t_n^2/a^2$, where the $t_n$ are the zeros of $K_{iS_0}$, giving $E_{n+1}/E_n\to e^{-2\pi/S_0}$. Section~\ref{sec:efimov} carries this out: the hyperangular operator is constructed for all $\alpha\le\alpha_c(2;1)$ (Theorem~\ref{thm:A}), the hard-core Hamiltonian decomposes exactly (Theorem~\ref{thm:B}), and the certificate yields infinitely many four-body bound states (Corollary~\ref{cor:efimov}). The remaining open points are the value of $S_0$ and the uniqueness of the Efimov channel.
+
+\subsection*{More particles}
+Theorem~\ref{thm:abstract} and Proposition~\ref{prop:angular} hold for every $N\ge3$. Only the identification of $\mathfrak p_N$ with a reduced operator and the certificate are $N$-specific. For $N=4$, Bazak and Petrov \cite{BazakPetrov2017} predict a five-body Efimov effect for $13.279<\alpha<13.384$ in the sector $L^\Pi=0^-$. The corresponding statement would follow from a negative value of $\mathfrak p_4$ on an explicit angular profile, a nine-dimensional angular charge form. Its certification is computationally heavier but conceptually identical. Castin's question \cite{Castin2025} of whether the sequence of critical mass ratios continues for $N\ge5$ is likewise reduced to sign certificates for $\mathfrak p_N$.
+
+\subsection*{Related work}
+Rau and Schulz \cite{RauSchulz2026} recently proved an Efimov-type effect for four particles in two dimensions with three-body short-range potentials. Ours is, to our knowledge, the first rigorous result exhibiting a genuinely four-body collapse in a three-dimensional zero-range model.
+
+\section*{Use of AI}
+The proofs, the computer-assisted certificates and the numerical computations in this paper were developed with substantial assistance from AI agents (Anthropic's Claude), working under the direction of the author(s). Each analytic step was checked by at least one separate AI referee that re-derived it independently, and each interval-arithmetic certificate was re-run by a separate AI auditor. The certificate documents, the code, the trial functions, the stored outputs and the reproduction scripts (with SHA-256 hashes) are provided as ancillary files; independent re-runs reproduced all certificate terms. [The arguments have not yet been checked by a human specialist.] The author(s) take full responsibility for the content.
+
+% ===========================================================================
+\begin{thebibliography}{99}
+
+\bibitem{AdamsHedberg1996}
+D.~R.~Adams and L.~I.~Hedberg, \emph{Function Spaces and Potential Theory}, Springer, 1996.
+
+\bibitem{CFKS1987}
+H.~L.~Cycon, R.~G.~Froese, W.~Kirsch and B.~Simon, \emph{Schr\"odinger Operators}, Springer, 1987.
+
+\bibitem{Seeley1964}
+R.~T.~Seeley, \emph{Extension of $C^\infty$ functions defined in a half space}, Proc. Amer. Math. Soc. \textbf{15} (1964), 625--626.
+
+\bibitem{VugalterZhislin1977}
+S.~A.~Vugal'ter and G.~M.~Zhislin, \emph{Finiteness of the discrete spectrum of many-particle Hamiltonians in symmetry spaces}, Teoret. Mat. Fiz. \textbf{32} (1977), no.~1, 70--87; English transl.: Theoret. and Math. Phys. \textbf{32} (1977), 602--614. doi:10.1007/BF01041434.
+
+\bibitem{Whitney1943}
+H.~Whitney, \emph{Differentiable even functions}, Duke Math. J. \textbf{10} (1943), 159--160.
+
+\bibitem{BazakPetrov2017}
+B.~Bazak and D.~S.~Petrov, \emph{Five-body Efimov effect and universal pentamer in fermionic mixtures}, Phys. Rev. Lett. \textbf{118} (2017), 083002. arXiv:1612.09341.
+
+\bibitem{BastiTeta2017}
+G.~Basti and A.~Teta, \emph{Efimov effect for a three-particle system with two identical fermions}, Ann. Henri Poincar\'e \textbf{18} (2017), 3975--4003.
+
+\bibitem{BastiFerrettiTeta2026}
+G.~Basti, D.~Ferretti and A.~Teta, \emph{A zero-range model for the Efimov effect in the Born--Oppenheimer approximation}, Complex Anal. Oper. Theory \textbf{20} (2026), 110. arXiv:2601.20762.
+
+\bibitem{BMO2018}
+S.~Becker, A.~Michelangeli and A.~Ottolini, \emph{Spectral analysis of the $2+1$ fermionic trimer with contact interactions}, Math. Phys. Anal. Geom. \textbf{21} (2018), 35.
+
+\bibitem{BraatenHammer2006}
+E.~Braaten and H.-W.~Hammer, \emph{Universality in few-body systems with large scattering length}, Phys. Rep. \textbf{428} (2006), 259--390.
+
+\bibitem{Castin2025}
+Y.~Castin, \emph{Questions ouvertes pour les gaz de fermions en interaction forte et de port\'ee nulle}, C. R. Physique \textbf{26} (2025), 393--461. doi:10.5802/crphys.244. arXiv:2410.20866.
+
+\bibitem{CMP2010}
+Y.~Castin, C.~Mora and L.~Pricoupenko, \emph{Four-body Efimov effect with three fermions and a lighter particle}, Phys. Rev. Lett. \textbf{105} (2010), 223201. arXiv:1006.4720.
+
+\bibitem{CDFMT2012}
+M.~Correggi, G.~Dell'Antonio, D.~Finco, A.~Michelangeli and A.~Teta, \emph{Stability for a system of $N$ fermions plus a different particle with zero-range interactions}, Rev. Math. Phys. \textbf{24} (2012), 1250017.
+
+\bibitem{CFT2015}
+M.~Correggi, D.~Finco and A.~Teta, \emph{Energy lower bound for the unitary $N+1$ fermionic model}, EPL \textbf{111} (2015), 10003.
+
+\bibitem{Efimov1970}
+V.~Efimov, \emph{Energy levels arising from resonant two-body forces in a three-body system}, Phys. Lett. B \textbf{33} (1970), 563--564.
+
+\bibitem{Efimov1973}
+V.~Efimov, \emph{Energy levels of three resonantly interacting particles}, Nucl. Phys. A \textbf{210} (1973), 157--188.
+
+\bibitem{EndoCastin2015}
+S.~Endo and Y.~Castin, \emph{Absence of a four-body Efimov effect in the $2+2$ fermionic problem}, Phys. Rev. A \textbf{92} (2015), 053624. doi:10.1103/PhysRevA.92.053624. arXiv:1507.05580.
+
+\bibitem{FermiFerrettiTeta2023}
+D.~Fermi, D.~Ferretti and A.~Teta, \emph{Rigorous derivation of the Efimov effect in a simple model}, Lett. Math. Phys. \textbf{113} (2023), 113. doi:10.1007/s11005-023-01734-3. arXiv:2306.12157.
+
+\bibitem{FincoTeta2012}
+D.~Finco and A.~Teta, \emph{Quadratic forms for the fermionic unitary gas model}, Rep. Math. Phys. \textbf{69} (2012), 131--159.
+
+\bibitem{Gridnev2013}
+D.~K.~Gridnev, \emph{Why there is no Efimov effect for four bosons and related results on the finiteness of the discrete spectrum}, J. Math. Phys. \textbf{54} (2013), 042105. doi:10.1063/1.4800764. arXiv:1210.5147.
+
+\bibitem{Johansson2017}
+F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+
+\bibitem{KartavtsevMalykh2007}
+O.~I.~Kartavtsev and A.~V.~Malykh, \emph{Low-energy three-body dynamics in binary quantum gases}, J. Phys. B \textbf{40} (2007), 1429--1441.
+
+\bibitem{Minlos2011}
+R.~A.~Minlos, \emph{On point-like interaction between $n$ fermions and another particle}, Mosc. Math. J. \textbf{11} (2011), 113--127.
+
+\bibitem{MinlosRemark2011}
+R.~A.~Minlos, \emph{Remark on my paper ``On point-like interaction between $n$ fermions and another particle''}, Mosc. Math. J. \textbf{11} (2011), no.~4, 815--817. doi:10.17323/1609-4514-2011-11-4-815-817.
+
+\bibitem{MoserSeiringer2017}
+T.~Moser and R.~Seiringer, \emph{Stability of a fermionic $N+1$ particle system with point interactions}, Commun. Math. Phys. \textbf{356} (2017), 329--355. arXiv:1609.08342.
+
+\bibitem{MoserSeiringer2018}
+T.~Moser and R.~Seiringer, \emph{Stability of the $2+2$ fermionic system with point interactions}, Math. Phys. Anal. Geom. \textbf{21} (2018), 19. arXiv:1801.07925.
+
+\bibitem{RauSchulz2026}
+J.~Rau and M.~R.~Schulz, \emph{On the Efimov effect for four particles in dimension two}, preprint (2026), arXiv:2602.05942.
+
+\bibitem{Sobolev1993}
+A.~V.~Sobolev, \emph{The Efimov effect. Discrete spectrum asymptotics}, Commun. Math. Phys. \textbf{156} (1993), 101--126.
+
+\bibitem{Tamura1991}
+H.~Tamura, \emph{The Efimov effect of three-body Schr\"odinger operators}, J. Funct. Anal. \textbf{95} (1991), 433--459.
+
+\bibitem{Tucker2011}
+W.~Tucker, \emph{Validated Numerics: A Short Introduction to Rigorous Computations}, Princeton University Press, 2011.
+
+\bibitem{WernerCastin2006}
+F.~Werner and Y.~Castin, \emph{Unitary gas in an isotropic harmonic trap: symmetry properties and applications}, Phys. Rev. A \textbf{74} (2006), 053604.
+
+\bibitem{Yafaev1974}
+D.~R.~Yafaev, \emph{On the theory of the discrete spectrum of the three-particle Schr\"odinger operator}, Math. USSR Sb. \textbf{23} (1974), 535--559.
+
+\end{thebibliography}
+
+\end{document}

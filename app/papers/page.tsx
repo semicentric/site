@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PlateIn, TextIn } from "./PaperEntrance";
 import PaperFigure from "./PaperFigure";
 import { papers, SOURCE_URL } from "./papers";
@@ -43,8 +44,15 @@ export default function PapersPage() {
             : paper.title;
           return (
             <li key={paper.slug}>
-              <article className="papers-paper" aria-labelledby={paper.slug}>
-                <a className="papers-title-link" href={pdf}>
+              <article
+                className="papers-paper"
+                aria-labelledby={paper.slug}
+                data-figure-hover
+              >
+                <Link
+                  className="papers-title-link"
+                  href={`/papers/${paper.slug}`}
+                >
                   {paper.figure && (
                     <PlateIn index={index}>
                       <PaperFigure diagram={paper.figure} />
@@ -55,7 +63,7 @@ export default function PapersPage() {
                       {paper.title}
                     </h2>
                   </TextIn>
-                </a>
+                </Link>
                 <TextIn index={index} className="papers-copy">
                   <p className="papers-summary">{paper.summary}</p>
                   <div className="papers-actions">

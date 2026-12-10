@@ -1,0 +1,571 @@
+/* The paper reader. Display and UI type match the rest of the site
+   (Instrument Sans, Inter); long-form reading is set in Source Serif 4. */
+
+.paper-reader {
+  --measure: 41rem;
+  --plate: #efeee9;
+  --plate-edge: #e2e1db;
+  --serif: var(--font-serif), Georgia, serif;
+}
+
+.paper-layout {
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure));
+}
+
+.paper-rail {
+  display: none;
+}
+
+@media (min-width: 72rem) {
+  .paper-layout {
+    grid-template-columns: 13rem minmax(0, var(--measure));
+    column-gap: clamp(3rem, 6vw, 6rem);
+  }
+
+  .paper-rail {
+    display: block;
+  }
+
+  .paper-rail > * {
+    position: sticky;
+    top: 7.5rem;
+  }
+
+  .paper-contents-inline {
+    display: none;
+  }
+}
+
+/* ---- Hero ------------------------------------------------------------- */
+
+.paper-hero .papers-figure-art {
+  width: min(70%, 25rem);
+}
+
+.paper-title {
+  max-width: 24ch;
+  margin-top: 1.5rem;
+  font-size: clamp(1.875rem, 4vw, 2.875rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.paper-hero .papers-actions {
+  margin-top: 0.75rem;
+}
+
+.paper-kicker {
+  color: var(--color-muted);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.paper-abstract {
+  margin-top: 2.25rem;
+  padding: 1.375rem 1.5rem 1.5rem;
+  background: var(--plate);
+}
+
+.paper-abstract .paper-prose {
+  margin-top: 0.5rem;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  line-height: 1.65;
+}
+
+/* ---- Contents ----------------------------------------------------------- */
+
+.paper-contents {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.paper-contents-inline {
+  margin-top: 2rem;
+}
+
+.paper-contents ol {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.paper-contents a {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  padding-block: 0.25rem;
+  color: var(--color-muted);
+  font-weight: 500;
+  transition: color 0.2s var(--papers-ease, ease);
+}
+
+.paper-contents a[aria-current] {
+  color: var(--color-ink);
+}
+
+@media (hover: hover) {
+  .paper-contents a:hover {
+    color: var(--color-ink);
+  }
+}
+
+.paper-contents-number {
+  color: var(--color-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.paper-contents-track {
+  position: absolute;
+  inset: 0.375rem auto 0.375rem 0;
+  width: 1px;
+  background: var(--color-rule);
+}
+
+.paper-contents-progress {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+/* ---- Section breaks and headings ---------------------------------------- */
+
+.paper-section {
+  scroll-margin-top: 2rem;
+}
+
+.paper-break {
+  display: flex;
+  align-items: baseline;
+  gap: 0.875rem;
+  margin: clamp(3.5rem, 8vw, 5.5rem) 0 1.25rem;
+  color: var(--color-faint);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.paper-break-label {
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.paper-break-rule {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.paper-break-rule > span {
+  width: 0.6em;
+  text-align: center;
+}
+
+.paper-section-title {
+  display: flex;
+  gap: 0.6em;
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.paper-section-number {
+  color: var(--color-faint);
+}
+
+/* ---- Prose -------------------------------------------------------------- */
+
+.paper-prose {
+  color: #1c1c1a;
+  font-family: var(--serif);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  font-optical-sizing: auto;
+  line-height: 1.7;
+  hyphens: auto;
+}
+
+.paper-prose p {
+  margin-bottom: 1em;
+}
+
+.paper-prose em {
+  font-style: italic;
+}
+
+.paper-prose strong {
+  font-weight: 600;
+}
+
+.paper-prose a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .paper-prose a:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Citation and cross-reference numbers read as quiet marks, not links. */
+.paper-prose a.paper-cite,
+.paper-prose a[href^="#"]:not(.footnote-ref, .footnote-back) {
+  text-decoration: none;
+  font-variant-numeric: lining-nums;
+}
+
+.paper-prose a.paper-cite {
+  color: var(--color-muted);
+}
+
+@media (hover: hover) {
+  .paper-prose a[href^="#"]:hover {
+    color: var(--color-ink);
+  }
+}
+
+.paper-prose section > h3 {
+  margin: 2.25em 0 0.75em;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.paper-prose h3 .header-section-number {
+  margin-right: 0.6em;
+  color: var(--color-faint);
+}
+
+.paper-prose ul,
+.paper-prose ol:not(.paper-refs) {
+  margin: 0 0 1em;
+  padding-left: 1.4em;
+}
+
+.paper-prose ul {
+  list-style: disc;
+}
+
+.paper-prose ol {
+  list-style: decimal;
+}
+
+.paper-prose li {
+  margin-bottom: 0.4em;
+  padding-left: 0.2em;
+}
+
+.paper-prose li::marker {
+  color: var(--color-faint);
+}
+
+.paper-prose li > p {
+  margin-bottom: 0.4em;
+}
+
+.paper-prose pre,
+.paper-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8em;
+}
+
+.paper-prose pre {
+  margin: 1.25em 0;
+  padding: 1em 1.25em;
+  overflow-x: auto;
+  background: var(--plate);
+  line-height: 1.55;
+}
+
+.paper-prose table {
+  display: block;
+  max-width: 100%;
+  margin: 1.5em 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+
+.paper-prose th,
+.paper-prose td {
+  padding: 0.35em 0.9em;
+  border-bottom: 1px solid var(--color-rule);
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* ---- Theorems and proofs ------------------------------------------------ */
+
+.paper-thm {
+  margin: 1.75em 0;
+  padding: 1.125rem 1.375rem 0.25rem;
+  background: var(--plate);
+}
+
+/* Definitions and remarks are lighter: a rule, not a plate. */
+.paper-thm:is(.paper-definition, .paper-remark) {
+  padding: 0 0 0 1.25rem;
+  background: none;
+  border-left: 1px solid var(--plate-edge);
+}
+
+.paper-thm-label {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.875em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* amsart sets theorem statements in italic. With maths already italic, that
+   is a page of italics; upright reads calmer and loses nothing. */
+.paper-thm:not(.paper-definition, .paper-remark) > p > em {
+  font-style: normal;
+}
+
+.paper-prose .proof > p:first-child > em:first-child {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.875em;
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ---- Maths --------------------------------------------------------------
+   KaTeX draws in Computer Modern by default, which sits oddly next to any
+   other text face. Letters, digits and Greek use the reading face instead
+   (italic for variables, upright for numbers and operators); only symbols
+   it lacks (big operators, script, blackboard, fraktur, delimiters) keep
+   KaTeX's own fonts. */
+
+.paper-reader .katex {
+  font-family: var(--serif), KaTeX_Main;
+  font-size: 1.04em;
+  text-rendering: optimizeLegibility;
+}
+
+.paper-reader .katex :is(.mathnormal, .mathit) {
+  font-family: var(--serif), KaTeX_Math;
+  font-style: italic;
+}
+
+.paper-reader .katex :is(.mathrm, .textrm, .text, .mop) {
+  font-family: var(--serif), KaTeX_Main;
+}
+
+.paper-eq {
+  margin: 1.25em 0 1.35em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.paper-eq .katex-display {
+  margin: 0;
+  padding: 0.15em 0;
+}
+
+/* KaTeX pins the tag to the column's right edge, so a row wider than the
+   column slides under it. Let the row grow to its content (it scrolls) and
+   keep room for the tag at its end. */
+.paper-eq .katex-html {
+  width: max-content;
+  min-width: 100%;
+}
+
+.paper-eq .katex-html:has(> .tag) {
+  padding-right: 3.25em;
+}
+
+@media (max-width: 40rem) {
+  .paper-eq {
+    font-size: 0.9em;
+  }
+}
+
+/* A row wider than the column scrolls; fade its cut edge while there is
+   more to see, so it reads as scrollable rather than clipped. The timeline
+   is inactive on rows that fit, which leaves them unmasked. */
+@property --eq-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@supports (animation-timeline: scroll()) {
+  .paper-eq {
+    mask-image: linear-gradient(
+      to right,
+      #000 calc(100% - var(--eq-fade)),
+      transparent
+    );
+    animation: paper-eq-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
+
+@keyframes paper-eq-fade {
+  0%,
+  90% {
+    --eq-fade: 2.5rem;
+  }
+  100% {
+    --eq-fade: 0px;
+  }
+}
+
+.paper-eq + .paper-eq {
+  margin-top: -0.6em;
+}
+
+.paper-eq .tag {
+  color: var(--color-muted);
+}
+
+/* ---- References and notes ----------------------------------------------- */
+
+.paper-refs {
+  display: grid;
+  gap: 0.75em;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.paper-refs li {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  scroll-margin-top: 6rem;
+}
+
+.paper-ref-number {
+  color: var(--color-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.paper-notes {
+  margin-top: 2.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.paper-notes hr {
+  display: none;
+}
+
+.paper-notes ol {
+  padding-left: 1.2em;
+}
+
+/* Arriving at a cross-reference: the target warms, then settles. */
+.paper-reader :is(.paper-eq, .paper-thm, li):target {
+  animation: paper-target 1.8s var(--papers-ease, ease) both;
+}
+
+.paper-reader :is(.paper-eq, .paper-thm, li) {
+  scroll-margin-top: 6rem;
+}
+
+@keyframes paper-target {
+  from {
+    box-shadow: 0 0 0 0.6rem #e6e1cf;
+    background-color: #e6e1cf;
+  }
+}
+
+/* ---- Previews ----------------------------------------------------------- */
+
+.paper-preview {
+  position: fixed;
+  z-index: 30;
+  width: min(30rem, calc(100vw - 2rem));
+  max-height: 16rem;
+  overflow: hidden;
+  padding: 0.875rem 1.125rem;
+  background: #fbfbf9;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.07),
+    0 12px 32px -8px rgb(0 0 0 / 0.18);
+  color: #1c1c1a;
+  font-family: var(--serif);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+/* Only a preview cut off at its max height fades out at the bottom. */
+.paper-preview[data-clipped] {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - 2.5rem),
+    transparent
+  );
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+}
+
+.paper-preview[data-above] {
+  transform: translate(-50%, -100%);
+}
+
+.paper-preview .katex-display {
+  margin: 0.25em 0;
+}
+
+.paper-preview p {
+  margin-bottom: 0.5em;
+}
+
+.paper-preview-ref {
+  color: var(--color-muted);
+}
+
+/* ---- Footer ------------------------------------------------------------- */
+
+.paper-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-top: clamp(4rem, 9vw, 6rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-rule);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.paper-footer a {
+  transition: color 0.2s ease;
+}
+
+.paper-next {
+  display: grid;
+  max-width: 24rem;
+  gap: 0.25rem;
+  text-align: right;
+}
+
+.paper-next .font-display {
+  font-size: 1.125rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@media (hover: hover) {
+  .paper-footer > a:first-child:hover,
+  .paper-next:hover .font-display {
+    color: var(--color-muted);
+  }
+}

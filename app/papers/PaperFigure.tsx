@@ -27,7 +27,7 @@ export default function PaperFigure({ diagram }: { diagram: Diagram }) {
   const projection = useRef<SVGCircleElement>(null);
 
   useEffect(() => {
-    const card = figure.current?.closest("article");
+    const card = figure.current?.closest<HTMLElement>("[data-figure-hover]");
     if (!card) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const dots = Array.from(particles.current?.children ?? []);
