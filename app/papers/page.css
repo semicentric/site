@@ -111,11 +111,20 @@
     filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Like the landing cards, touch never shows the arrows; dropping them also
-   keeps links and date on one row on small phones. */
-@media (hover: none) {
-  .papers-actions span {
-    display: none;
+/* Small phones: tighten the row so both links, their arrows and the date
+   still fit on one line. */
+@media (max-width: 24rem) {
+  .papers-actions {
+    column-gap: 0.625rem;
+  }
+
+  .papers-actions a {
+    gap: 0.3rem;
+  }
+
+  .papers-actions a,
+  .papers-date {
+    font-size: 0.8125rem;
   }
 }
 
